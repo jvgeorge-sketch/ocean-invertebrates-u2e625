@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ocean Invertebrates Adventure</title>
+<style>
+:root{
+  --deep:#064a78; --mid:#0e7fc0; --light:#5fd0f5; --sand:#fff3cf; --sand2:#ffe29a;
+  --ink:#11304a; --coral:#ff7a59; --sun:#ffc93c; --leaf:#3fbf7f; --purple:#8a6cf0;
+  --echi:#ff7a59; --pori:#8a6cf0; --anne:#f25c8a; --proto:#2fb98a;
+  --card:#ffffff; --shadow:0 6px 0 rgba(0,40,80,.22);
+  --radius:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#7fe0ff 0%,#2aa7e0 35%,#0b6fb0 75%,#064a78 100%) fixed;
+  min-height:100vh; overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #ffd84d;outline-offset:2px}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.45);animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-115vh)}}
+.wave{position:fixed;left:0;right:0;bottom:0;height:70px;z-index:0;pointer-events:none;opacity:.55}
+.app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(90px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.topbar .brand{flex:1;display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 0 rgba(0,40,80,.3);min-width:0}
+.topbar .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:48px;height:48px;border-radius:16px;background:#fff;box-shadow:var(--shadow);font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,40,80,.22)}
+.pill{background:#fff;border-radius:16px;padding:8px 12px;font-weight:800;box-shadow:var(--shadow);display:flex;align-items:center;gap:4px;font-size:17px;flex:none}
+h1,h2,h3{margin:0}
+.hero{background:linear-gradient(135deg,#fff7d6,#ffe7a1);border-radius:28px;padding:18px 16px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:30px;line-height:1.1;color:#0b4f7a;letter-spacing:-.5px}
+.hero p{margin:8px auto 0;max-width:560px;font-size:16px;line-height:1.45}
+.hero .heroart{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.hero .heroart svg{width:64px;height:64px;animation:bob 3s ease-in-out infinite}
+.hero .heroart svg:nth-child(2){animation-delay:.5s}
+.hero .heroart svg:nth-child(3){animation-delay:1s}
+.hero .heroart svg:nth-child(4){animation-delay:1.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.progressline{margin-top:12px;display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700}
+.bar{flex:1;max-width:360px;height:16px;background:#fff;border-radius:10px;overflow:hidden;border:2px solid #e8c66a}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#3fbf7f,#8ee06a);width:0;transition:width .5s}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (min-width:760px){.menu{grid-template-columns:1fr 1fr 1fr}}
+.tile{position:relative;text-align:left;background:#fff;border-radius:24px;padding:14px;box-shadow:var(--shadow);min-height:150px;display:flex;flex-direction:column;gap:4px;border-bottom:0;transition:transform .1s}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,40,80,.22)}
+.tile .art{height:70px;display:flex;align-items:center}
+.tile .art svg{width:70px;height:70px}
+.tile b{font-size:18px;line-height:1.15}
+.tile small{color:#3b5b73;font-size:13.5px;line-height:1.3}
+.tile .stars{position:absolute;top:10px;right:10px;font-size:15px;letter-spacing:1px}
+.tile.t1{background:linear-gradient(160deg,#ffffff,#d9f5ff)}
+.tile.t2{background:linear-gradient(160deg,#ffffff,#ffe1d6)}
+.tile.t3{background:linear-gradient(160deg,#ffffff,#ece4ff)}
+.tile.t4{background:linear-gradient(160deg,#ffffff,#fff3c4)}
+.tile.t5{background:linear-gradient(160deg,#ffffff,#d8f7e8)}
+.tile.t6{background:linear-gradient(160deg,#ffffff,#ffdce8)}
+.tile.t7{background:linear-gradient(160deg,#fffbe8,#ffe07a)}
+.tile.t8{background:linear-gradient(160deg,#ffffff,#e6f0ff)}
+.screenhead{display:flex;align-items:center;gap:10px;margin:4px 0 12px;color:#fff}
+.screenhead h2{font-size:24px;text-shadow:0 2px 0 rgba(0,40,80,.3)}
+.screenhead .sub{font-size:14px;opacity:.95}
+.panel{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.panel h3{font-size:19px;margin-bottom:6px}
+.lead{font-size:16px;line-height:1.45;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 20px;border-radius:18px;background:var(--sun);font-weight:800;font-size:18px;box-shadow:0 5px 0 #d39a12;color:#3a2a00}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d39a12}
+.btn.blue{background:#2aa7e0;color:#fff;box-shadow:0 5px 0 #0b6fb0}
+.btn.blue:active{box-shadow:0 2px 0 #0b6fb0}
+.btn.green{background:#3fbf7f;color:#fff;box-shadow:0 5px 0 #238a57}
+.btn.green:active{box-shadow:0 2px 0 #238a57}
+.btn.ghost{background:#eaf4fb;color:var(--ink);box-shadow:0 5px 0 #b9d3e4}
+.btn.ghost:active{box-shadow:0 2px 0 #b9d3e4}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.small{min-height:44px;font-size:16px;padding:8px 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center;text-align:center}
+.hidden{display:none!important}
+/* Reef */
+.reef{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,#8fe6ff 0%,#2ba4dc 40%,#0d6aa6 80%,#d9c48a 100%);aspect-ratio:4/5;max-height:78vh;margin:0 auto}
+@media (min-width:700px){.reef{aspect-ratio:16/10}}
+.reef .deco{position:absolute;pointer-events:none}
+.critter{position:absolute;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.0)}
+.critter svg{width:100%;height:100%;filter:drop-shadow(0 4px 3px rgba(0,30,60,.3));animation:bob 3.4s ease-in-out infinite}
+.critter .lbl{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:2px 7px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 0 rgba(0,40,80,.25)}
+.critter.seen .lbl{background:#c9f5d6}
+.critter.seen .lbl::after{content:" ✓";color:#1d8a4c}
+.critter:active svg{transform:scale(.92)}
+@media (max-width:420px){.critter{width:70px;height:70px}.critter .lbl{font-size:11px}}
+.fish{animation:swim 14s linear infinite}
+@keyframes swim{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
+.modal{position:fixed;inset:0;background:rgba(3,30,55,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media (min-width:700px){.modal{align-items:center}}
+.modal .card{background:#fff;border-radius:26px;max-width:520px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .25s ease-out;max-height:90vh;overflow:auto}
+@keyframes pop{from{transform:scale(.85) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.factcard .head{display:flex;gap:12px;align-items:center}
+.factcard .head svg{width:96px;height:96px;flex:none}
+.factcard h3{font-size:23px}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;color:#fff;margin-top:4px}
+.factcard ul{margin:10px 0 12px;padding-left:20px;font-size:16.5px;line-height:1.5}
+.factcard li{margin:4px 0}
+.group-echinoderm{background:var(--echi)} .group-poriferan{background:var(--pori)} .group-annelid{background:var(--anne)} .group-protozoa{background:var(--proto)}
+/* Sorting */
+.sortstage{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sortcard{width:min(100%,380px);min-height:130px;border-radius:24px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;border:4px dashed #9ccbe6;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .2s}
+.sortcard.dragging{opacity:.9;z-index:30;box-shadow:0 14px 24px rgba(0,30,60,.35)}
+.sortcard svg{width:80px;height:80px}
+.sortcard .txt{font-size:20px;font-weight:800;line-height:1.25}
+.sortcard.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media (min-width:760px){.buckets{grid-template-columns:repeat(4,1fr)}}
+.bucket{min-height:96px;border-radius:20px;color:#fff;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 rgba(0,40,80,.3);padding:8px;text-align:center}
+.bucket:active{transform:translateY(3px)}
+.bucket small{font-weight:600;opacity:.9;font-size:12.5px}
+.bucket.over{outline:5px solid #fff36b;transform:scale(1.03)}
+.bucket .cnt{font-size:13px;background:rgba(255,255,255,.25);border-radius:10px;padding:1px 8px}
+.feedback{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.4;display:none}
+.feedback.show{display:block;animation:pop .2s ease-out}
+.feedback.good{background:#d9f7e3;border:2px solid #3fbf7f}
+.feedback.bad{background:#ffe3dc;border:2px solid #ff7a59}
+/* Memory */
+.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:700px){.memgrid{grid-template-columns:repeat(4,1fr);gap:12px}}
+.mcard{position:relative;aspect-ratio:3/4;perspective:800px;border-radius:16px;background:none}
+@media (min-width:700px){.mcard{aspect-ratio:4/3}}
+.mcard .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.mcard.flip .in{transform:rotateY(180deg)}
+.mcard .f,.mcard .b{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;box-shadow:0 4px 0 rgba(0,40,80,.25)}
+.mcard .f{background:repeating-linear-gradient(45deg,#1e88c9 0 12px,#2a9ad8 12px 24px);color:#fff;font-size:34px}
+.mcard .b{transform:rotateY(180deg);background:#fff;font-weight:800;font-size:15px;line-height:1.2;border:3px solid #cfe6f5}
+.mcard.term .b{font-size:17px;color:#0b4f7a;background:#fff8df;border-color:#f2cf6a}
+.mcard.matched .b{background:#d9f7e3;border-color:#3fbf7f}
+.mcard.matched{animation:matchpop .4s}
+@keyframes matchpop{50%{transform:scale(1.08)}}
+@media (max-width:380px){.mcard .b{font-size:13px}.mcard.term .b{font-size:15px}}
+/* Quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px;gap:8px}
+.qtext{font-size:21px;font-weight:800;line-height:1.3;margin:6px 0 14px}
+.choices{display:grid;gap:10px}
+.choice{min-height:58px;border-radius:18px;background:#eef7fc;border:3px solid #cfe6f5;font-size:18px;font-weight:700;text-align:left;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 #cfe6f5}
+.choice .k{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;border:2px solid #cfe6f5}
+.choice:active{transform:translateY(2px)}
+.choice.right{background:#d9f7e3;border-color:#3fbf7f;box-shadow:0 4px 0 #3fbf7f}
+.choice.wrong{background:#ffe3dc;border-color:#ff7a59;box-shadow:0 4px 0 #ff7a59}
+.choice:disabled{cursor:default}
+.tf .choices{grid-template-columns:1fr 1fr}
+.tf .choice{justify-content:center;text-align:center;font-size:20px}
+/* Ordering */
+.slots{display:grid;gap:8px;margin-bottom:12px}
+.slot{min-height:60px;border-radius:16px;border:3px dashed #9ccbe6;background:#f3fafe;display:flex;align-items:center;gap:10px;padding:6px 10px;font-weight:700}
+.slot .num{width:34px;height:34px;border-radius:50%;background:#2aa7e0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.slot.filled{border-style:solid;border-color:#2aa7e0;background:#fff}
+.slot .txt{flex:1;font-size:16px;line-height:1.3}
+.slot .rm{width:40px;height:40px;border-radius:12px;background:#ffe3dc;font-size:18px;flex:none}
+.slot.ok{border-color:#3fbf7f;background:#e6f9ec}
+.slot.no{border-color:#ff7a59;background:#fff0ec}
+.pool{display:grid;gap:8px}
+.pitem{min-height:56px;border-radius:16px;background:#fff6d6;border:3px solid #f2cf6a;box-shadow:0 4px 0 #e3bd55;font-size:16px;font-weight:700;text-align:left;padding:8px 12px;line-height:1.3;display:flex;gap:10px;align-items:center}
+.pitem svg{width:46px;height:46px;flex:none}
+.pitem:active{transform:translateY(2px)}
+.chainart{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:6px 0 10px}
+/* Word parts */
+.wp{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.part{border-radius:16px;padding:10px 16px;font-size:26px;font-weight:800;background:#ece4ff;border:3px solid #b7a4f7}
+.part.b2{background:#ffe1d6;border-color:#ffab93}
+.plus{font-size:26px;font-weight:800}
+/* Badges */
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:700px){.badges{grid-template-columns:repeat(4,1fr)}}
+.badge{background:#fff;border-radius:20px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.badge .medal{font-size:46px;line-height:1;filter:grayscale(1);opacity:.35}
+.badge.got .medal{filter:none;opacity:1;animation:bob 3s ease-in-out infinite}
+.badge b{display:block;margin-top:6px;font-size:16px}
+.badge small{color:#3b5b73;font-size:13px;display:block;margin-top:2px}
+/* Certificate */
+.cert{background:#fffdf3;border:10px double #d9a521;border-radius:18px;padding:22px 16px;text-align:center;position:relative;overflow:hidden}
+.cert h2{font-family:Georgia,"Times New Roman",serif;font-size:30px;color:#0b4f7a}
+.cert .sub{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#8a6a10;font-weight:800}
+.cert .name{font-family:Georgia,serif;font-size:30px;margin:10px 0;border-bottom:2px solid #d9a521;display:inline-block;padding:0 18px;min-width:200px}
+.cert p{font-size:16px;line-height:1.45}
+.cert .row{justify-content:center;margin-top:8px}
+input[type=text]{font:inherit;font-size:18px;padding:10px 12px;border-radius:14px;border:3px solid #cfe6f5;width:min(100%,280px)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#11304a;color:#fff;border-radius:16px;padding:12px 18px;font-weight:800;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:pop .25s;max-width:90vw;text-align:center}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:480px){.topbar .brand span{font-size:15px;white-space:normal;line-height:1.1}}
+.footer-note{color:#e6f6ff;text-align:center;font-size:13px;margin-top:16px;opacity:.9}
+.terms dt{font-weight:800;color:#0b4f7a;margin-top:8px}
+.terms dd{margin:0 0 2px 0}
+@media print{body{background:#fff}.topbar,.noprint,.bg,.wave{display:none!important}.app{padding:0}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V70 H0Z" fill="#e9d49a"/></svg>
+<div class="app">
+  <div class="topbar">
+    <button class="iconbtn" id="homeBtn" aria-label="Home" title="Home">🏠</button>
+    <div class="brand"><span>Ocean Invertebrates Adventure</span></div>
+    <div class="pill" title="Stars earned">⭐ <span id="starCount">0</span></div>
+    <button class="iconbtn" id="muteBtn" aria-label="Sound on or off" title="Sound">🔊</button>
+  </div>
+  <main id="main"></main>
+  <div class="footer-note">Based on Section 7.3 · Echinoderms, Poriferans, Annelids, and Protozoa · pp. 249–251</div>
+</div>
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+/* ===================== Storage ===================== */
+const KEY = "sci73Kids_v1";
+const fresh = () => ({stars:0, muted:false, name:"", explored:[], sort:{done:false,best:0}, memory:{done:false,bestMoves:0}, quiz:{done:false,best:0,mastered:[],weak:[]}, chain:{done:false}, dinner:{done:false}, wordparts:{done:false,score:0}});
+let S = fresh();
+function load(){ try{ const r = localStorage.getItem(KEY); if(r){ const o = JSON.parse(r); S = Object.assign(fresh(), o);
+  for (const k of ["sort","memory","quiz","chain","dinner","wordparts"]) S[k] = Object.assign(fresh()[k], o[k]||{}); } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+/* ===================== Sound ===================== */
+let AC = null;
+function audio(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC && AC.state==="suspended") AC.resume(); return AC; }
+function tone(freq, dur, type, vol, delay){ if(S.muted) return; const ac = audio(); if(!ac) return; const t = ac.currentTime + (delay||0);
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type||"sine"; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol||0.18, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+0.05); }
+const snd = {
+  tap(){ tone(520,.08,"triangle",.08); },
+  flip(){ tone(700,.07,"sine",.08); },
+  good(){ tone(660,.12,"sine"); tone(880,.16,"sine",.18,.1); },
+  bad(){ tone(300,.18,"triangle",.12); tone(240,.22,"triangle",.12,.12); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,.22,"sine",.18,i*.12)); },
+  badge(){ [784,988,1175,1568].forEach((f,i)=>tone(f,.25,"triangle",.14,i*.09)); }
+};
+
+/* ===================== Helpers ===================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const main = $("#main");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function starsHTML(n){ return "★★★".slice(0,n) + "<span style='opacity:.25'>" + "★★★".slice(0,3-n) + "</span>"; }
+function updateTop(){ $("#starCount").textContent = totalStars(); $("#muteBtn").textContent = S.muted ? "🔇" : "🔊"; }
+function toast(msg){ $$(".toast").forEach(x=>x.remove()); const t = document.createElement("div"); t.className="toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+function confetti(){ const cols=["#ffc93c","#ff7a59","#3fbf7f","#8a6cf0","#2aa7e0","#f25c8a","#fff"]; for(let i=0;i<60;i++){ const c=document.createElement("div"); c.className="confetti"; c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%cols.length]; c.style.animationDuration=(2+Math.random()*2)+"s"; c.style.animationDelay=(Math.random()*.6)+"s"; c.style.borderRadius=Math.random()>.5?"50%":"2px"; document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);} }
+(function bubbles(){ const bg=$("#bg"); for(let i=0;i<14;i++){ const b=document.createElement("div"); b.className="bubble"; const s=10+Math.random()*30; b.style.width=b.style.height=s+"px"; b.style.left=Math.random()*100+"%"; b.style.animationDuration=(9+Math.random()*12)+"s"; b.style.animationDelay=(-Math.random()*15)+"s"; bg.appendChild(b);} })();
+document.addEventListener("pointerdown", ()=>{ if(!S.muted) audio(); }, {once:true});
+
+/* ===================== Creature drawings (inline SVG) ===================== */
+const face = (x,y,s=1) => '<g transform="translate('+x+' '+y+') scale('+s+')"><circle cx="-7" cy="0" r="3.2" fill="#1b2a3a"/><circle cx="7" cy="0" r="3.2" fill="#1b2a3a"/><circle cx="-6" cy="-1" r="1.1" fill="#fff"/><circle cx="8" cy="-1" r="1.1" fill="#fff"/><path d="M-6 6 Q0 11 6 6" stroke="#1b2a3a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-12" cy="5" r="2.6" fill="#ff9aa8" opacity=".7"/><circle cx="12" cy="5" r="2.6" fill="#ff9aa8" opacity=".7"/></g>';
+function starPath(cx,cy,R,r,n,rot){ let d=""; for(let i=0;i<n*2;i++){ const a=(rot||0)+i*Math.PI/n - Math.PI/2; const rr=i%2?r:R; d+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1); } return d+"Z"; }
+const ART = {
+seastar(){ let dots=""; for(let k=0;k<5;k++){ const a=k*2*Math.PI/5 - Math.PI/2; for(let t=0.35;t<0.9;t+=0.18){ dots+='<circle cx="'+(50+42*t*Math.cos(a)).toFixed(1)+'" cy="'+(52+42*t*Math.sin(a)).toFixed(1)+'" r="1.8" fill="#ffd27a"/>'; } }
+  return '<svg viewBox="0 0 100 100"><path d="'+starPath(50,52,46,20,5)+'" fill="#f58a2a" stroke="#c9651a" stroke-width="3" stroke-linejoin="round"/>'+dots+face(50,50)+'</svg>'; },
+urchin(){ let sp=""; for(let i=0;i<18;i++){ const a=i*2*Math.PI/18; sp+='<line x1="'+(50+26*Math.cos(a)).toFixed(1)+'" y1="'+(50+26*Math.sin(a)).toFixed(1)+'" x2="'+(50+46*Math.cos(a)).toFixed(1)+'" y2="'+(50+46*Math.sin(a)).toFixed(1)+'" stroke="#5b2a86" stroke-width="4" stroke-linecap="round"/>'; }
+  return '<svg viewBox="0 0 100 100">'+sp+'<circle cx="50" cy="50" r="29" fill="#8e44ad" stroke="#5b2a86" stroke-width="3"/>'+face(50,50)+'</svg>'; },
+sanddollar(){ let p=""; for(let k=0;k<5;k++){ const a=k*2*Math.PI/5 - Math.PI/2; p+='<ellipse cx="'+(50+22*Math.cos(a)).toFixed(1)+'" cy="'+(46+22*Math.sin(a)).toFixed(1)+'" rx="4" ry="10" transform="rotate('+(k*72)+' '+(50+22*Math.cos(a)).toFixed(1)+' '+(46+22*Math.sin(a)).toFixed(1)+')" fill="#b9a77e"/>'; }
+  return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#efe3c4" stroke="#c9b78c" stroke-width="3"/>'+p+face(50,52,.85)+'</svg>'; },
+cucumber(){ let feet=""; for(let i=0;i<7;i++){ feet+='<circle cx="'+(18+i*11)+'" cy="70" r="3.5" fill="#6b3f1d"/>'; }
+  return '<svg viewBox="0 0 100 100"><rect x="6" y="32" width="88" height="40" rx="20" fill="#a9673a" stroke="#6b3f1d" stroke-width="3"/><circle cx="22" cy="42" r="4" fill="#7a4523"/><circle cx="44" cy="40" r="4" fill="#7a4523"/><circle cx="70" cy="41" r="4" fill="#7a4523"/>'+feet+face(50,52,.9)+'</svg>'; },
+sponge(){ return '<svg viewBox="0 0 100 100"><path d="M30 88 L26 30 Q24 14 50 14 Q76 14 74 30 L70 88 Z" fill="#f2c14e" stroke="#b98a1e" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="22" rx="14" ry="6" fill="#8a6414"/><circle cx="36" cy="40" r="4" fill="#c99a2c"/><circle cx="62" cy="46" r="5" fill="#c99a2c"/><circle cx="40" cy="70" r="5" fill="#c99a2c"/><circle cx="60" cy="76" r="3.5" fill="#c99a2c"/>'+face(50,56)+'</svg>'; },
+redsponge(){ let f=""; const cols=[[-30,0],[30,0],[-18,-10],[18,-10],[0,-14]]; cols.forEach((c,i)=>{ f+='<path d="M50 84 Q'+(50+c[0]/2)+' '+(50)+' '+(50+c[0]*1.3)+' '+(30+c[1])+'" stroke="#e8402f" stroke-width="11" fill="none" stroke-linecap="round"/>'; }); return '<svg viewBox="0 0 100 100">'+f+face(50,70,.8)+'</svg>'; },
+ctree(){ let br=""; for(let i=0;i<7;i++){ const x=20+i*10; br+='<path d="M50 86 Q'+(x)+' 60 '+(x-4)+' '+(22+Math.abs(i-3)*7)+'" stroke="#e8612c" stroke-width="6" fill="none" stroke-linecap="round"/>'; for(let j=0;j<4;j++){ br+='<line x1="'+(x-2)+'" y1="'+(34+j*9)+'" x2="'+(x-9)+'" y2="'+(30+j*9)+'" stroke="#f59a5c" stroke-width="2.5" stroke-linecap="round"/>'; } }
+  return '<svg viewBox="0 0 100 100"><path d="M40 96 L44 80 H56 L60 96Z" fill="#d9c48a"/>'+br+face(50,62,.8)+'</svg>'; },
+feather(){ let br=""; for(let i=0;i<9;i++){ const y=86-i*7; const w=8+i*2.2; br+='<path d="M50 '+y+' Q'+(50-w)+' '+(y-6)+' '+(50-w-6)+' '+(y-14)+'" stroke="#c86fd6" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 '+y+' Q'+(50+w)+' '+(y-6)+' '+(50+w+6)+' '+(y-14)+'" stroke="#c86fd6" stroke-width="3.5" fill="none" stroke-linecap="round"/>'; }
+  return '<svg viewBox="0 0 100 100"><path d="M50 92 V20" stroke="#8e3fa0" stroke-width="5" stroke-linecap="round"/>'+br+face(50,70,.7)+'</svg>'; },
+tubeworm(){ return '<svg viewBox="0 0 100 100"><path d="M40 96 L42 40 H58 L60 96Z" fill="#f4f1ea" stroke="#b9b2a3" stroke-width="3"/><path d="M36 30 Q50 4 64 30 Q58 44 50 40 Q42 44 36 30Z" fill="#d8322a"/><path d="M42 30 Q50 12 58 30" stroke="#ff8a80" stroke-width="3" fill="none"/>'+face(50,34,.6)+'<path d="M30 96 L34 80 L40 96Z M62 96 L68 78 L72 96Z" fill="#555" /></svg>'; },
+earthworm(){ return '<svg viewBox="0 0 100 100"><path d="M10 66 Q25 30 45 56 T90 44" stroke="#c9705e" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M22 54 l4 8 M34 46 l2 9 M56 56 l-2 9 M70 50 l-2 9" stroke="#9c4c3c" stroke-width="2"/>'+face(84,44,.6)+'</svg>'; },
+amoeba(){ return '<svg viewBox="0 0 100 100"><path d="M30 30 Q50 8 70 26 Q94 30 86 54 Q96 78 70 82 Q52 98 36 82 Q8 80 14 56 Q6 38 30 30Z" fill="#7f8cf0" stroke="#4b57b8" stroke-width="3"/><circle cx="58" cy="58" r="9" fill="#c0392b"/><circle cx="34" cy="44" r="5" fill="#a7b0f7"/><circle cx="70" cy="38" r="4" fill="#a7b0f7"/>'+face(46,50,.9)+'</svg>'; },
+flagellate(){ return '<svg viewBox="0 0 100 100"><path d="M14 70 Q30 64 40 76" stroke="#3a8f3a" stroke-width="3" fill="none"/><ellipse cx="58" cy="52" rx="34" ry="20" transform="rotate(-20 58 52)" fill="#7ccf5a" stroke="#3a8f3a" stroke-width="3"/><ellipse cx="62" cy="56" rx="8" ry="6" fill="#3f6b2a"/><circle cx="44" cy="56" r="4" fill="#b8ec9c"/><circle cx="72" cy="42" r="4" fill="#b8ec9c"/>'+face(56,46,.75)+'</svg>'; },
+phyto(){ let s=""; [[30,40,12],[62,30,9],[70,64,13],[40,70,10],[52,50,7]].forEach(p=>{ s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="#9ad14b" stroke="#5f9a22" stroke-width="2.5"/>'; }); return '<svg viewBox="0 0 100 100">'+s+'</svg>'; },
+zoo(){ let s=""; [[28,36],[60,28],[72,60],[40,66],[50,48]].forEach(p=>{ s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="11" ry="7" transform="rotate(-25 '+p[0]+' '+p[1]+')" fill="#9cc7f0" stroke="#3d6fa8" stroke-width="2"/><circle cx="'+(p[0]+8)+'" cy="'+(p[1]-5)+'" r="1.6" fill="#1b2a3a"/>'; }); return '<svg viewBox="0 0 100 100">'+s+'</svg>'; },
+tiny(){ return '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="30" ry="20" fill="#ffb36b" stroke="#c9772c" stroke-width="3"/><path d="M30 40 Q26 22 34 18 M70 40 Q74 22 66 18" stroke="#c9772c" stroke-width="3" fill="none"/><circle cx="34" cy="17" r="3" fill="#c9772c"/><circle cx="66" cy="17" r="3" fill="#c9772c"/><path d="M24 70 l-6 10 M40 74 l-3 11 M60 74 l3 11 M76 70 l6 10" stroke="#c9772c" stroke-width="3"/>'+face(50,54,.8)+'</svg>'; },
+fish(){ return '<svg viewBox="0 0 100 100"><path d="M12 50 L30 34 L30 66Z" fill="#2d7fb8"/><ellipse cx="56" cy="50" rx="32" ry="22" fill="#3d9bd6" stroke="#2d7fb8" stroke-width="3"/><path d="M50 30 Q58 18 66 30" fill="#2d7fb8"/><circle cx="74" cy="46" r="3.5" fill="#1b2a3a"/><circle cx="75" cy="45" r="1.2" fill="#fff"/><path d="M72 56 Q78 60 84 55" stroke="#1b2a3a" stroke-width="2" fill="none"/></svg>'; },
+clam(){ return '<svg viewBox="0 0 100 100"><path d="M10 62 Q50 6 90 62 Z" fill="#e8c9a0" stroke="#a8814f" stroke-width="3"/><path d="M10 62 Q50 92 90 62 Z" fill="#f2dcb8" stroke="#a8814f" stroke-width="3"/><path d="M30 50 L50 62 M50 40 L50 62 M70 50 L50 62" stroke="#c9a06a" stroke-width="2"/></svg>'; }
+};
+const art = k => (ART[k]||ART.fish)();
+
+/* ===================== Content (from textbook pp. 249–251) ===================== */
+const GROUPS = {
+  echinoderm:{name:"Echinoderms", one:"Echinoderm", hint:"spiny-skinned", color:"#ff7a59"},
+  poriferan:{name:"Poriferans", one:"Poriferan", hint:"sea sponges", color:"#8a6cf0"},
+  annelid:{name:"Annelids", one:"Annelid", hint:"segmented worms", color:"#f25c8a"},
+  protozoa:{name:"Protozoa", one:"Protozoan", hint:"unicellular", color:"#2fb98a"}
+};
+const TERMS = [
+  {t:"echinoderm", d:"Spiny-skinned invertebrate with radial symmetry"},
+  {t:"ray", d:"Arm of an echinoderm"},
+  {t:"omnivore", d:"Animal that eats both meat and plants"},
+  {t:"poriferan", d:"Sea sponge; has a porous structure", say:"puh-RIF-er-un"},
+  {t:"annelid", d:"Segmented worm"},
+  {t:"setae", d:"Bristles that help an annelid move"},
+  {t:"protozoan", d:"Unicellular animal-like organism; part of kingdom Protista"},
+  {t:"phytoplankton", d:"Floating plant-like unicellular algae", say:"FY-toh-plangk-tun"},
+  {t:"zooplankton", d:"Floating animal-like water organisms; many are protozoa", say:"ZOH-uh-plangk-tun"},
+  {t:"flagellate", d:"Protozoan having one or more flagella", say:"FLAJ-uh-layt"},
+  {t:"amoeba", d:"Asymmetrical protozoan able to change shape"},
+  {t:"pseudopods", d:'"False feet" of amoeba', say:"SOO-duh-podz"}
+];
+const REEF = [
+  {id:"seastar", art:"seastar", name:"Sea Star", group:"echinoderm", x:22, y:70, facts:["A sea star is also called a starfish.","It is an echinoderm: a spiny-skinned invertebrate with radial symmetry.","A sea star has from five to as many as fifty rays (arms).","The five-rayed starfish you may be familiar with are called sun stars.","Under each ray are two rows of tiny tube feet. Suction disks on the ends help the starfish move and feed.","Sea stars can regenerate (regrow) new rays when old ones break off.","Sea stars prey on mollusks, such as clams and other bivalves."]},
+  {id:"urchin", art:"urchin", name:"Sea Urchin", group:"echinoderm", x:52, y:80, facts:["Sea urchins resemble bristly red and purple balls.","Sharp spines cover a round exoskeleton that protects its body.","Sea urchins are omnivores. They eat plankton and algae.","Sea urchins live among and graze on kelp. Kelp can grow so large that it forms kelp forests."]},
+  {id:"sanddollar", art:"sanddollar", name:"Sand Dollar", group:"echinoderm", x:80, y:84, facts:["Sand dollars live in coastal waters.","They feed on plankton and algae, so they are omnivores.","Sand dollar species come in a variety of colors.","Tube feet and spines cover the bottom of their bodies.","When a sand dollar dies, its exoskeleton can wash up on shore and turn white in the sun."]},
+  {id:"cucumber", art:"cucumber", name:"Sea Cucumber", group:"echinoderm", x:36, y:88, facts:["Sea cucumbers get their name from their long shape.","They come in many sizes. Large species can be over six feet long.","They are covered with tube feet. They use them to navigate the ocean floor to find food.","Sea cucumbers are omnivores."]},
+  {id:"sponge", art:"sponge", name:"Azure Vase Sponge", group:"poriferan", x:84, y:52, facts:["A sea sponge is a poriferan. Poriferans get their name from a word that means “pore bearer.”","Sponges have a porous structure. Like a kitchen sponge, they absorb water.","Sponges look like plants and cannot move, but they are animals!","Sponge cells are not organized into tissues or organs.","Poriferans are the only animals without nervous systems."]},
+  {id:"redsponge", art:"redsponge", name:"Red Finger Sponge", group:"poriferan", x:14, y:46, facts:["This is another sea sponge, or poriferan.","Sea sponges are ocean cleaners. They work like filters.","Water passes through their pores. They digest tiny particles of waste, bacteria, and even plankton.","They improve the water by adding nutrients to it.","Sponges give off chemicals to defend themselves. Scientists have used some of these chemicals to make medicines to treat viruses and even cancer.","In 2015, biologists found a sponge as large as a minivan off the Hawaiian coast. Some poriferans have lived for thousands of years."]},
+  {id:"ctree", art:"ctree", name:"Christmas Tree Worm", group:"annelid", x:30, y:30, facts:["The Christmas tree worm is a marine annelid.","An annelid is a segmented worm. It is round, like a cylinder.","Bristles called setae are attached to each segment. Setae help annelids move.","Many marine worms are beautiful in design and graceful in their movements."]},
+  {id:"feather", art:"feather", name:"Feather Duster Worm", group:"annelid", x:66, y:28, facts:["The feather duster worm is a marine annelid.","The bearded worm and the parchment worm are marine annelids too.","Marine annelids live in oceans, coastal areas, and damp sand or soil.","They vary in design and size."]},
+  {id:"tubeworm", art:"tubeworm", name:"Giant Tubeworm", group:"annelid", x:50, y:50, facts:["The giant tubeworm lives near hydrothermal vents on ocean ridges.","It can grow to be about ten feet long.","It is an annelid, a segmented worm."]},
+  {id:"amoeba", art:"amoeba", name:"Amoeba", group:"protozoa", x:16, y:16, facts:["An amoeba is an asymmetrical protozoan. It can change its shape.","The little projections on its body are called pseudopods, or “false feet.”","Pseudo means “false,” and pod means “foot.”","Amoebas use their false feet for movement and for digestion."]},
+  {id:"flagellate", art:"flagellate", name:"Flagellate", group:"protozoa", x:82, y:15, facts:["Flagellates are protozoa.","They get their name because they have one or more flagella.","Flagella propel them, so they can move."]},
+  {id:"plankton", art:"phyto", name:"Plankton", group:"protozoa", x:48, y:14, facts:["Plankton are tiny floating plant-like and animal-like organisms of the sea.","Plankton are made up mostly of protists.","Phytoplankton are plant-like unicellular algae. They are at the base of ocean food chains.","Algae use the sun’s energy for photosynthesis.","Zooplankton are animal-like, and many are protozoa. They feed on phytoplankton.","Tiny invertebrates feed on zooplankton, and larger animals eat the tiny invertebrates."]}
+];
+const SORT = [
+  {art:"seastar", label:"Sea star", g:"echinoderm", why:"A sea star is a spiny-skinned invertebrate."},
+  {art:"urchin", label:"Sea urchin", g:"echinoderm", why:"Sea urchins are echinoderms. Their sharp spines cover a round exoskeleton."},
+  {art:"sanddollar", label:"Sand dollar", g:"echinoderm", why:"Sand dollars are echinoderms."},
+  {art:"cucumber", label:"Sea cucumber", g:"echinoderm", why:"Sea cucumbers are echinoderms."},
+  {label:"Has rays that grow back if they break off", g:"echinoderm", why:"Sea stars regenerate new rays when old ones break off."},
+  {label:"Has an endoskeleton made of calcium carbonate", g:"echinoderm", why:"Echinoderms have an endoskeleton made of calcium carbonate beneath their skin."},
+  {art:"sponge", label:"Azure vase sponge", g:"poriferan", why:"Sea sponges are poriferans."},
+  {art:"redsponge", label:"Red finger sponge", g:"poriferan", why:"Sea sponges are poriferans."},
+  {label:"The only animals without nervous systems", g:"poriferan", why:"Poriferans are the only animals without nervous systems."},
+  {label:"Name means “pore bearer”", g:"poriferan", why:"Poriferans get their name from a word that means “pore bearer.”"},
+  {label:"Ocean cleaner that filters water through its pores", g:"poriferan", why:"Poriferans work like filters for their ocean environment."},
+  {art:"ctree", label:"Christmas tree worm", g:"annelid", why:"The Christmas tree worm is a marine annelid."},
+  {art:"feather", label:"Feather duster worm", g:"annelid", why:"The feather duster worm is a marine annelid."},
+  {art:"tubeworm", label:"Giant tubeworm", g:"annelid", why:"The giant tubeworm is an annelid."},
+  {art:"earthworm", label:"Earthworm", g:"annelid", why:"All segmented worms, such as earthworms, are called annelids."},
+  {label:"Has bristles called setae on each segment", g:"annelid", why:"Setae help annelids move from place to place."},
+  {art:"amoeba", label:"Amoeba", g:"protozoa", why:"An amoeba is an asymmetrical protozoan."},
+  {art:"flagellate", label:"Flagellate", g:"protozoa", why:"Flagellates are protozoa with one or more flagella."},
+  {label:"Unicellular and part of kingdom Protista", g:"protozoa", why:"Protozoa are unicellular animal-like creatures in kingdom Protista."},
+  {label:"Moves with “false feet” called pseudopods", g:"protozoa", why:"Amoebas use pseudopods for movement and digestion."}
+];
+// Quiz: q, type mc|tf, choices, a (index), why, g
+const QUIZ = [
+  {q:"What is an echinoderm?", c:["A spiny-skinned invertebrate with radial symmetry","A segmented worm","A sea sponge with pores","A unicellular animal-like organism"], a:0, why:"An echinoderm is a spiny-skinned invertebrate with radial symmetry."},
+  {q:"Which of these is NOT an echinoderm?", c:["Sea star","Sand dollar","Feather duster worm","Sea cucumber"], a:2, why:"The feather duster worm is an annelid. Sea stars, sand dollars, sea urchins, and sea cucumbers are echinoderms."},
+  {q:"What is a ray?", c:["The arm of an echinoderm","A bristle on a worm","A pore in a sponge","A false foot"], a:0, why:"A ray is an arm of an echinoderm. Most echinoderms have a central disk with arms called rays."},
+  {q:"True or false: Echinoderms have a backbone.", tf:true, a:1, why:"False. Echinoderms have an endoskeleton made of calcium carbonate, but they do not have a backbone. They are invertebrates."},
+  {q:"What is an echinoderm's endoskeleton made of?", c:["Calcium carbonate","Sand","Kelp","Water"], a:0, why:"Echinoderms have an endoskeleton made of calcium carbonate beneath their skin."},
+  {q:"How many rays can a sea star have?", c:["Exactly 3","From 5 to as many as 50","From 1 to 4","Exactly 100"], a:1, why:"A sea star has anywhere from five to as many as fifty rays."},
+  {q:"What does the book call the five-rayed starfish you may be familiar with?", c:["Sun stars","Moon stars","Star fish eggs","Sand stars"], a:0, why:"The book says: “The five-rayed starfish you may be familiar with are called sun stars.”"},
+  {q:"What is on the ends of a starfish's tube feet?", c:["Suction disks","Spines","Setae","Flagella"], a:0, why:"Suction disks on the ends of tube feet help the starfish move and feed. Under each ray are two rows of tube feet."},
+  {q:"True or false: Sea stars can grow new rays when old ones break off.", tf:true, a:0, why:"True. Sea stars are able to regenerate new rays when old ones break off."},
+  {q:"What do sea stars prey on?", c:["Mollusks","Kelp forests","Sponges","Hydrothermal vents"], a:0, why:"Sea stars prey on mollusks, such as bivalves."},
+  {q:"What does a long-rayed starfish push inside a bivalve's shell?", c:["Its stomach","Its rays","Sand","Water"], a:0, why:"When the shells open, the sea star pushes its stomach inside the shell to digest the bivalve's soft body."},
+  {q:"What do sea stars with short rays do with their prey?", c:["Swallow it whole and spit out the shells afterwards","Pull the shells open and push in the stomach","Eat only algae","Share it with sponges"], a:0, why:"Sea stars with short rays swallow their prey whole and spit out the shells afterwards."},
+  {q:"What is an omnivore?", c:["An animal that eats both meat and plants","An animal that eats only plants","An animal that eats only meat","An animal that eats nothing"], a:0, why:"An omnivore is an animal that eats both meat and plants."},
+  {q:"Which echinoderms are omnivores?", c:["Sea urchins, sand dollars, and sea cucumbers","Only sea stars","Only sea cucumbers","None of them"], a:0, why:"Sea urchins, sand dollars, and sea cucumbers are omnivores. Plankton and algae are an omnivore's main foods."},
+  {q:"What do sea urchins graze on?", c:["Kelp","Sponges","Worms","Rocks only"], a:0, why:"Sea urchins live among and graze on kelp, an alga that can grow so large that it forms kelp forests."},
+  {q:"What is left when a sand dollar dies?", c:["Its exoskeleton, which can wash up and turn white in the sun","Its backbone","Its setae","Its pseudopods"], a:0, why:"When a sand dollar dies, all that is left is its exoskeleton. It can wash up on shore and turn white in the sun."},
+  {q:"How long can large sea cucumbers grow?", c:["Over six feet","About one inch","Exactly one foot","Over 100 feet"], a:0, why:"Large sea cucumber species can be over six feet long."},
+  {q:"What does the name “poriferan” mean?", c:["Pore bearer","False feet","Spiny skin","Segmented"], a:0, why:"Poriferans get their name from a word that means “pore bearer.”"},
+  {q:"True or false: Sea sponges look like plants, but they are animals.", tf:true, a:0, why:"True. Sponges have a plant-like appearance and seem immovable, but sponges are animals."},
+  {q:"Which are the only animals without nervous systems?", c:["Poriferans","Annelids","Echinoderms","Protozoa"], a:0, why:"Poriferans are the only animals without nervous systems. Their cells are not organized into tissues or organs."},
+  {q:"Why are poriferans called ocean cleaners?", c:["They filter water and digest waste, bacteria, and plankton","They sweep the ocean floor with setae","They eat sea stars","They make sand"], a:0, why:"As water passes through their pores, sea sponges digest tiny particles of waste, bacteria, and even plankton. They also add nutrients to the water."},
+  {q:"How do sea sponges defend themselves?", c:["They give off chemicals","They run away","They use sharp spines","They hide in shells"], a:0, why:"Although sea sponges cannot move, they defend themselves by giving off chemicals. Scientists use some of these chemicals to make medicines."},
+  {q:"In 2015, biologists found a sea sponge as large as what?", c:["A minivan","A pencil","A house","A basketball"], a:0, why:"In 2015, marine biologists discovered a sea sponge as large as a minivan off the Hawaiian coast."},
+  {q:"How long have some poriferans lived?", c:["Thousands of years","One day","Ten years","One hundred days"], a:0, why:"Sea sponges have some of the longest lifespans of organisms. Some poriferans have lived for thousands of years."},
+  {q:"What are the three main kinds of worms?", c:["Flatworms, roundworms, and segmented worms","Earthworms, tube worms, and sand worms","Long worms, short worms, and tiny worms","Sea worms, land worms, and sky worms"], a:0, why:"The three main kinds of worms are flatworms, roundworms, and segmented worms."},
+  {q:"What are all segmented worms called?", c:["Annelids","Poriferans","Echinoderms","Flagellates"], a:0, why:"All segmented worms, such as earthworms, are called annelids."},
+  {q:"What are setae?", c:["Bristles that help an annelid move","Arms of a sea star","False feet of an amoeba","Spines of a sea urchin"], a:0, why:"Bristles called setae are attached to each segment. Setae help annelids move from place to place."},
+  {q:"Where do marine annelids live?", c:["Oceans, coastal areas, and damp sand or soil","Only in trees","Only in deserts","Only in the sky"], a:0, why:"Marine annelids live in oceans, coastal areas, and damp sand or soil."},
+  {q:"How long can the giant tubeworm grow?", c:["About ten feet","About one inch","About fifty feet","About one foot"], a:0, why:"The giant tubeworm found near hydrothermal vents on ocean ridges can grow to be about ten feet long."},
+  {q:"Which kingdom are protozoa part of?", c:["Protista","Animalia only","Plantae","Fungi"], a:0, why:"Protozoa are unicellular animal-like creatures that are actually part of kingdom Protista."},
+  {q:"True or false: Protozoa are multicellular.", tf:true, a:1, why:"False. Protozoa are unicellular. Their one and only cell has a true nucleus, so they are eukaryotes."},
+  {q:"What is at the base of ocean food chains?", c:["Phytoplankton","Larger animals","Tiny invertebrates","Zooplankton"], a:0, why:"Phytoplankton, plant-like unicellular algae, fall at the base of ocean food chains."},
+  {q:"What do zooplankton feed on?", c:["Phytoplankton","Larger animals","Sea stars","Sponges"], a:0, why:"Zooplankton are animal-like, and many are protozoa. They feed on phytoplankton."},
+  {q:"Why do flagellates get their name?", c:["They have one or more flagella","They have false feet","They have pores","They have rays"], a:0, why:"Flagellates get their name because they have one or more flagella that propel them for movement."},
+  {q:"What does “pseudopod” mean?", c:["False foot","Pore bearer","Small arm","True nucleus"], a:0, why:"Pseudo means “false,” and pod means “foot.” Pseudopods are the “false feet” of an amoeba."},
+  {q:"What do amoebas use their pseudopods for?", c:["Movement and digestion","Breathing and seeing","Making shells","Photosynthesis"], a:0, why:"Amoebas use their false feet for movement as well as digestion."},
+  {q:"True or false: Without helpful protozoa, there would be no life in the ocean at all.", tf:true, a:0, why:"True. The book says that without helpful protozoa, there would be no life in the ocean at all."}
+];
+const CHAIN = [
+  {art:"phyto", t:"Phytoplankton", d:"Plant-like algae at the base of the food chain"},
+  {art:"zoo", t:"Zooplankton", d:"Animal-like; many are protozoa"},
+  {art:"tiny", t:"Tiny invertebrates", d:"Small animals that feed on zooplankton"},
+  {art:"fish", t:"Larger animals", d:"Bigger animals that eat tiny invertebrates"}
+];
+const DINNER = [
+  "The starfish uses its tube feet to grasp a bivalve.",
+  "It pulls hard on the two shells until the bivalve's muscles tire and weaken.",
+  "The shells open.",
+  "The sea star pushes its stomach inside the shell.",
+  "It digests the bivalve's soft body."
+];
+const WORDPARTS = [
+  {kind:"parts", word:"pseudopods", parts:[["pseudo","false"],["pod","foot"]], q:"What does “pseudopods” mean?", c:["False feet","Pore bearer","Spiny arms","Small worms"], a:0, why:"Pseudo means “false,” and pod means “foot.” Pseudopods are the “false feet” of an amoeba."},
+  {kind:"parts", word:"poriferan", parts:[["poriferan","pore bearer"]], q:"Poriferans get their name from a word that means…", c:["Pore bearer","False feet","Star maker","Segment builder"], a:0, why:"Poriferans get their name from a word that means “pore bearer.” Sea sponges have many pores."},
+  {kind:"mc", q:"A flagellate gets its name because it has…", c:["One or more flagella","Rays","Setae","A shell"], a:0, why:"Flagellates get their name because they have one or more flagella that propel them for movement."},
+  {kind:"mc", q:"Phytoplankton are ____ algae.", c:["Plant-like","Animal-like","Spiny","Segmented"], a:0, why:"Phytoplankton are floating plant-like unicellular algae."},
+  {kind:"mc", q:"Zooplankton are ____ water organisms.", c:["Animal-like","Plant-like","Rocky","Spiny"], a:0, why:"Zooplankton are floating animal-like water organisms. Many are protozoa."},
+  {kind:"mc", q:"A sea cucumber gets its name from its…", c:["Long shape","Spines","Color","Pores"], a:0, why:"Sea cucumbers get their name from their long shape."}
+];
+
+/* ===================== Badges & stars ===================== */
+const BADGES = [
+  {id:"reef", medal:"🪸", name:"Reef Explorer", how:"Read all 12 reef fact cards", got:()=>S.explored.length>=REEF.length},
+  {id:"sort", medal:"🧺", name:"Group Sorter", how:"Finish Which Group?", got:()=>S.sort.done},
+  {id:"memory", medal:"🧠", name:"Word Matcher", how:"Match all 12 terms", got:()=>S.memory.done},
+  {id:"quiz", medal:"🧭", name:"Quiz Captain", how:"Finish the Quiz Adventure", got:()=>S.quiz.done},
+  {id:"chain", medal:"🔗", name:"Food Chain Builder", how:"Build the ocean food chain", got:()=>S.chain.done},
+  {id:"dinner", medal:"🍽️", name:"Starfish Chef", how:"Put the starfish dinner in order", got:()=>S.dinner.done},
+  {id:"wordparts", medal:"🔤", name:"Word Detective", how:"Finish the Word Parts challenge", got:()=>S.wordparts.done},
+  {id:"explorer", medal:"🏆", name:"Ocean Explorer", how:"Earn every other badge", got:()=>BADGES.slice(0,7).every(b=>b.got())}
+];
+function modeStars(){
+  return {
+    reef: S.explored.length>=REEF.length ? 3 : S.explored.length>=6 ? 2 : S.explored.length>=1 ? 1 : 0,
+    sort: S.sort.best>=SORT.length ? 3 : S.sort.best>=Math.ceil(SORT.length*.75) ? 2 : S.sort.best>0 ? 1 : 0,
+    memory: S.memory.done ? (S.memory.bestMoves<=18 ? 3 : S.memory.bestMoves<=26 ? 2 : 1) : 0,
+    quiz: S.quiz.best>=QUIZ.length ? 3 : S.quiz.best>=Math.ceil(QUIZ.length*.75) ? 2 : S.quiz.best>0 ? 1 : 0,
+    chain: S.chain.done ? 3 : 0,
+    dinner: S.dinner.done ? 3 : 0,
+    wordparts: S.wordparts.score>=WORDPARTS.length ? 3 : S.wordparts.score>=4 ? 2 : S.wordparts.score>0 ? 1 : 0
+  };
+}
+function totalStars(){ const m = modeStars(); return Object.values(m).reduce((a,b)=>a+b,0); }
+let knownBadges = new Set();
+function snapshotBadges(){ knownBadges = new Set(BADGES.filter(b=>b.got()).map(b=>b.id)); }
+function checkBadges(){ const now = BADGES.filter(b=>b.got()); const freshB = now.filter(b=>!knownBadges.has(b.id)); snapshotBadges(); if(freshB.length){ snd.badge(); toast("New badge: " + freshB.map(b=>b.medal+" "+b.name).join(", ")); } updateTop(); }
+snapshotBadges();
+
+/* ===================== Router ===================== */
+let current = "home";
+function go(screen){ current = screen; window.scrollTo(0,0); $("#modalRoot").innerHTML="";
+  ({home, reef, sort, memory, quiz, chain, dinner, wordparts, badges, cert, terms}[screen] || home)(); updateTop(); }
+$("#homeBtn").onclick = ()=>{ snd.tap(); go("home"); };
+$("#muteBtn").onclick = ()=>{ S.muted = !S.muted; save(); updateTop(); if(!S.muted) snd.tap(); };
+
+function head(title, sub){ return '<div class="screenhead"><div><h2>'+title+'</h2>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div></div>'; }
+
+/* ===================== Home ===================== */
+function home(){
+  const m = modeStars();
+  const tiles = [
+    ["reef","t1","seastar","Explore the Reef","Tap the creatures to learn their secrets."],
+    ["sort","t2","sponge","Which Group?","Sort creatures and clues into the 4 groups."],
+    ["memory","t3","amoeba","Word Match","Flip cards to match the 12 vocabulary words."],
+    ["quiz","t4","urchin","Quiz Adventure","Answer questions and become a quiz captain."],
+    ["chain","t5","phyto","Food Chain Builder","Put the ocean food chain in order."],
+    ["dinner","t6","clam","Starfish Dinner","How does a starfish eat a clam? Put the steps in order."],
+    ["wordparts","t8","flagellate","Word Parts","Crack word meanings like pseudo + pod."],
+    ["badges","t7","ctree","Badges & Certificate","See your badges and your Ocean Explorer certificate."]
+  ];
+  const got = BADGES.filter(b=>b.got()).length;
+  main.innerHTML = '<section class="hero"><div class="heroart">'+art("seastar")+art("sponge")+art("ctree")+art("amoeba")+'</div>'+
+    '<h1>Echinoderms, Poriferans,<br>Annelids &amp; Protozoa</h1>'+
+    '<p>From the spiny starfish to the stationary sea sponge, every creature glorifies its Maker. Dive in and explore these amazing invertebrates!</p>'+
+    '<div class="progressline"><span>⭐ '+totalStars()+' / 21</span><div class="bar"><i style="width:'+(totalStars()/21*100)+'%"></i></div><span>🏅 '+got+' / 8</span></div></section>'+
+    '<div class="menu">'+tiles.map(t=>'<button class="tile '+t[1]+'" data-go="'+t[0]+'"><div class="art">'+(t[0]==="badges"?'<span style="font-size:54px">🏅</span>':art(t[2]))+'</div><b>'+t[3]+'</b><small>'+t[4]+'</small>'+(m[t[0]]!==undefined?'<span class="stars">'+starsHTML(m[t[0]])+'</span>':'')+'</button>').join("")+
+    '<button class="tile" data-go="terms" style="background:linear-gradient(160deg,#fff,#eaf6ff)"><div class="art"><span style="font-size:50px">📖</span></div><b>Terms List</b><small>See all 12 vocabulary words from the book.</small></button></div>'+
+    (S.stars||got?'<div class="row center" style="margin-top:16px"><button class="btn ghost small noprint" id="resetBtn">↺ Start over</button></div>':'');
+  $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+  const rb = $("#resetBtn"); if(rb) rb.onclick = ()=>{ if(confirm("Start over? This clears your stars, badges, and progress.")){ const mu=S.muted; S=fresh(); S.muted=mu; save(); snapshotBadges(); go("home"); } };
+}
+
+/* ===================== Terms list ===================== */
+function terms(){
+  main.innerHTML = head("📖 Terms List", "Section 7.3 vocabulary") + '<div class="panel"><dl class="terms">'+TERMS.map(t=>'<dt>'+esc(t.t)+(t.say?' <span style="font-weight:400;color:#3b5b73">['+esc(t.say)+']</span>':'')+'</dt><dd>'+esc(t.d)+'</dd>').join("")+'</dl></div><div class="row center"><button class="btn" data-go="memory">Play Word Match</button></div>';
+  $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+}
+
+/* ===================== 1. Explore the Reef ===================== */
+function reef(){
+  const deco = '<svg class="deco" style="left:0;bottom:0;width:100%;height:22%" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 40 Q100 10 200 40 T400 40 V100 H0Z" fill="#e3cd93"/></svg>'+
+    '<svg class="deco" style="left:2%;bottom:8%;width:14%;height:30%" viewBox="0 0 40 120"><path d="M20 120 Q5 80 18 50 Q10 30 22 5" stroke="#2e9e5b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M20 90 Q35 70 30 50" stroke="#3fbf7f" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'+
+    '<svg class="deco" style="right:3%;bottom:8%;width:14%;height:26%" viewBox="0 0 40 120"><path d="M20 120 Q30 80 18 55 Q28 30 20 8" stroke="#e06a8a" stroke-width="8" fill="none" stroke-linecap="round"/></svg>'+
+    '<div class="deco fish" style="top:38%;left:0;width:56px">'+art("fish")+'</div>';
+  main.innerHTML = head("🪸 Explore the Reef", "Tap each creature to read its fact card.") +
+    '<div class="panel" style="padding:10px 14px"><div class="row" style="justify-content:space-between"><b id="reefCount"></b><span style="font-size:14px;color:#3b5b73">Found creatures get a ✓</span></div></div>'+
+    '<div class="reef">'+deco+REEF.map(c=>'<button class="critter'+(S.explored.includes(c.id)?' seen':'')+'" data-id="'+c.id+'" style="left:'+c.x+'%;top:'+c.y+'%" aria-label="'+esc(c.name)+'">'+art(c.art)+'<span class="lbl">'+esc(c.name)+'</span></button>').join("")+'</div>'+
+    '<div id="reefDone"></div>';
+  const upd = ()=>{ $("#reefCount").textContent = "Discovered: " + S.explored.length + " / " + REEF.length;
+    $("#reefDone").innerHTML = S.explored.length>=REEF.length ? '<div class="panel center" style="margin-top:14px"><h3>🎉 You explored the whole reef!</h3><p class="lead">Every creature glorifies its Maker.</p><div class="row center"><button class="btn" data-go="sort">Next: Which Group?</button></div></div>' : "";
+    $$("#reefDone [data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); }); };
+  upd();
+  $$(".critter").forEach(b=>b.onclick=()=>{ const c = REEF.find(x=>x.id===b.dataset.id); snd.tap();
+    if(!S.explored.includes(c.id)){ S.explored.push(c.id); save(); b.classList.add("seen"); }
+    const g = GROUPS[c.group];
+    $("#modalRoot").innerHTML = '<div class="modal" role="dialog" aria-modal="true"><div class="card factcard"><div class="head">'+art(c.art)+'<div><h3>'+esc(c.name)+'</h3><span class="tag group-'+c.group+'">'+g.one+'</span></div></div><ul>'+c.facts.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul><div class="row center"><button class="btn" id="closeCard">Got it!</button></div></div></div>';
+    const close = ()=>{ $("#modalRoot").innerHTML=""; upd(); checkBadges(); };
+    $("#closeCard").onclick = close; $(".modal").onclick = e=>{ if(e.target.classList.contains("modal")) close(); };
+  });
+}
+
+/* ===================== 2. Which Group? ===================== */
+let sortState = null;
+function sort(){
+  sortState = {order: shuffle(SORT.map((_,i)=>i)), i:0, firstTry:0, missed:false, tries:0};
+  main.innerHTML = head("🧺 Which Group?", "Put each card in the right group.") +
+    '<div class="panel"><div class="qtop"><span id="sortProg"></span><span id="sortScore"></span></div>'+
+    '<p class="lead center" style="font-size:14px;color:#3b5b73">Tap a group, or drag the card onto it.</p>'+
+    '<div class="sortstage"><div class="sortcard" id="sortCard"></div></div>'+
+    '<div class="buckets">'+Object.keys(GROUPS).map(k=>'<button class="bucket group-'+k+'" data-g="'+k+'"><span>'+GROUPS[k].name+'</span><small>'+GROUPS[k].hint+'</small><span class="cnt" data-cnt="'+k+'">0</span></button>').join("")+'</div>'+
+    '<div class="feedback" id="sortFb"></div><div class="row center" id="sortNext" style="margin-top:12px"></div></div>';
+  showSortCard();
+  $$(".bucket").forEach(b=>b.onclick=()=>answerSort(b.dataset.g));
+  enableDrag($("#sortCard"));
+}
+function showSortCard(){
+  const st = sortState; const card = $("#sortCard");
+  if(st.i >= st.order.length) return finishSort();
+  const it = SORT[st.order[st.i]]; st.missed=false; st.locked=false;
+  card.className="sortcard"; card.style.transform="";
+  card.innerHTML = (it.art ? art(it.art) : '<span style="font-size:44px">💡</span>') + '<div class="txt">'+esc(it.label)+'</div>';
+  $("#sortProg").textContent = "Card " + (st.i+1) + " of " + SORT.length;
+  $("#sortScore").textContent = "⭐ First try: " + st.firstTry;
+  $("#sortFb").className="feedback"; $("#sortNext").innerHTML="";
+  $$(".bucket").forEach(b=>b.disabled=false);
+}
+function answerSort(g){
+  const st = sortState; if(st.locked || st.i>=st.order.length) return;
+  const it = SORT[st.order[st.i]]; const fb = $("#sortFb"); const card = $("#sortCard");
+  if(g === it.g){
+    st.locked = true; if(!st.missed) st.firstTry++;
+    snd.good();
+    const cnt = $('[data-cnt="'+g+'"]'); cnt.textContent = (+cnt.textContent)+1;
+    fb.className = "feedback show good"; fb.innerHTML = "✅ <b>Yes! "+esc(it.label)+"</b> → "+GROUPS[g].name+". "+esc(it.why);
+    $$(".bucket").forEach(b=>b.disabled=true);
+    $("#sortScore").textContent = "⭐ First try: " + st.firstTry;
+    $("#sortNext").innerHTML = '<button class="btn" id="sortNextBtn">'+(st.i+1<st.order.length?"Next card ➜":"See results ➜")+'</button>';
+    $("#sortNextBtn").onclick = ()=>{ snd.tap(); st.i++; showSortCard(); };
+    setTimeout(()=>{ const n=$("#sortNextBtn"); if(n) n.focus({preventScroll:true}); },50);
+  } else {
+    st.missed = true; snd.bad(); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    fb.className = "feedback show bad"; fb.innerHTML = "🤔 Not quite. <b>"+esc(it.label)+"</b> is not in the "+GROUPS[g].name+". Try another group!";
+  }
+}
+function finishSort(){
+  const st = sortState; S.sort.done = true; S.sort.best = Math.max(S.sort.best, st.firstTry); save();
+  const pct = st.firstTry / SORT.length;
+  main.innerHTML = head("🧺 Which Group?") + '<div class="panel center"><div style="font-size:60px">'+(pct>=.9?"🏆":"🌟")+'</div><h3>Sorting complete!</h3><p class="lead">You sorted <b>'+st.firstTry+'</b> of <b>'+SORT.length+'</b> cards on the first try.</p><div style="font-size:30px">'+starsHTML(modeStars().sort)+'</div><div class="row center" style="margin-top:12px"><button class="btn" id="again">Play again</button><button class="btn blue" data-go="memory">Next: Word Match</button></div></div>';
+  snd.win(); confetti(); checkBadges();
+  $("#again").onclick=()=>{ snd.tap(); sort(); };
+  $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+}
+function enableDrag(card){
+  let sx=0, sy=0, dragging=false, pid=null;
+  card.addEventListener("pointerdown", e=>{ if(sortState && sortState.locked) return; dragging=true; pid=e.pointerId; sx=e.clientX; sy=e.clientY; try{card.setPointerCapture(pid);}catch(x){} });
+  card.addEventListener("pointermove", e=>{ if(!dragging) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>6){ card.classList.add("dragging"); card.style.transform="translate("+dx+"px,"+dy+"px)"; }
+    $$(".bucket").forEach(b=>{ const r=b.getBoundingClientRect(); b.classList.toggle("over", e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom); }); });
+  const end = e=>{ if(!dragging) return; dragging=false; card.classList.remove("dragging");
+    const hit = $$(".bucket").find(b=>{ const r=b.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom; });
+    $$(".bucket").forEach(b=>b.classList.remove("over"));
+    card.style.transition="transform .2s"; card.style.transform=""; setTimeout(()=>card.style.transition="",220);
+    if(hit && (Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>10)) answerSort(hit.dataset.g); };
+  card.addEventListener("pointerup", end); card.addEventListener("pointercancel", ()=>{ dragging=false; card.classList.remove("dragging"); card.style.transform=""; $$(".bucket").forEach(b=>b.classList.remove("over")); });
+}
+
+/* ===================== 3. Word Match (memory) ===================== */
+let mem = null;
+function memory(){
+  const cards = [];
+  TERMS.forEach((t,i)=>{ cards.push({p:i, kind:"term", text:t.t}); cards.push({p:i, kind:"def", text:t.d}); });
+  mem = {cards: shuffle(cards), open:[], matched:new Set(), moves:0, lock:false};
+  main.innerHTML = head("🧠 Word Match", "Find each word and its meaning.") +
+    '<div class="panel" style="padding:12px"><div class="qtop"><span id="memMoves">Moves: 0</span><span id="memPairs">Pairs: 0 / 12</span><button class="btn ghost small" id="memRestart">↺ New game</button></div>'+
+    '<div class="memgrid">'+mem.cards.map((c,i)=>'<button class="mcard '+c.kind+'" data-i="'+i+'" aria-label="Card '+(i+1)+'"><div class="in"><div class="f">🐚</div><div class="b">'+esc(c.text)+'</div></div></button>').join("")+'</div></div>';
+  $$(".mcard").forEach(b=>b.onclick=()=>flipCard(+b.dataset.i));
+  $("#memRestart").onclick=()=>{ snd.tap(); memory(); };
+}
+function flipCard(i){
+  if(mem.lock) return; const el = $$(".mcard")[i]; const c = mem.cards[i];
+  if(mem.matched.has(c.p) || mem.open.includes(i)) return;
+  snd.flip(); el.classList.add("flip"); mem.open.push(i);
+  if(mem.open.length===2){
+    mem.moves++; $("#memMoves").textContent = "Moves: " + mem.moves;
+    const [a,b] = mem.open; const ca = mem.cards[a], cb = mem.cards[b];
+    if(ca.p===cb.p && ca.kind!==cb.kind){
+      mem.matched.add(ca.p); mem.open=[]; snd.good();
+      setTimeout(()=>{ $$(".mcard")[a].classList.add("matched"); $$(".mcard")[b].classList.add("matched"); }, 250);
+      $("#memPairs").textContent = "Pairs: " + mem.matched.size + " / 12";
+      if(mem.matched.size===TERMS.length) setTimeout(finishMemory, 800);
+    } else {
+      mem.lock = true; snd.bad();
+      setTimeout(()=>{ $$(".mcard")[a].classList.remove("flip"); $$(".mcard")[b].classList.remove("flip"); mem.open=[]; mem.lock=false; }, 1100);
+    }
+  }
+}
+function finishMemory(){
+  S.memory.done = true; S.memory.bestMoves = S.memory.bestMoves ? Math.min(S.memory.bestMoves, mem.moves) : mem.moves; save();
+  main.innerHTML = head("🧠 Word Match") + '<div class="panel center"><div style="font-size:60px">🧠</div><h3>You matched all 12 words!</h3><p class="lead">You used <b>'+mem.moves+'</b> moves. Your best is <b>'+S.memory.bestMoves+'</b> moves.</p><div style="font-size:30px">'+starsHTML(modeStars().memory)+'</div><div class="row center" style="margin-top:12px"><button class="btn" id="again">Play again</button><button class="btn blue" data-go="quiz">Next: Quiz Adventure</button></div></div>';
+  snd.win(); confetti(); checkBadges();
+  $("#again").onclick=()=>{ snd.tap(); memory(); };
+  $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+}
+
+/* ===================== 4. Quiz Adventure ===================== */
+let qz = null;
+function quiz(){
+  qz = {queue: shuffle(QUIZ.map((_,i)=>i)), pos:0, firstTry:new Set(), missedNow:new Set(), total:QUIZ.length, round:1, answered:false, retrying:false};
+  main.innerHTML = head("🧭 Quiz Adventure", "No timer. Take your time!") + '<div class="panel" id="quizPanel"></div>';
+  showQuestion();
+}
+function showQuestion(){
+  const p = $("#quizPanel");
+  if(qz.pos >= qz.queue.length){
+    if(qz.missedNow.size){ qz.queue = shuffle(Array.from(qz.missedNow)); qz.missedNow = new Set(); qz.pos = 0; qz.round++; qz.retrying = true;
+      p.innerHTML = '<div class="center"><div style="font-size:56px">🔁</div><h3>Let\'s try the tricky ones again!</h3><p class="lead">'+qz.queue.length+' question'+(qz.queue.length>1?'s':'')+' will come back. You can do it!</p><button class="btn" id="retryBtn">Try again</button></div>';
+      $("#retryBtn").onclick=()=>{ snd.tap(); showQuestion(); }; return; }
+    return finishQuiz();
+  }
+  const qi = qz.queue[qz.pos]; const Q = QUIZ[qi]; qz.answered=false;
+  let choices, ans;
+  if(Q.tf){ choices = ["True","False"]; ans = Q.a; }
+  else { const idx = shuffle(Q.c.map((_,i)=>i)); choices = idx.map(i=>Q.c[i]); ans = idx.indexOf(Q.a); }
+  qz.ans = ans; qz.qi = qi;
+  const done = qz.firstTry.size + (qz.retrying ? 0 : 0);
+  p.className = "panel" + (Q.tf ? " tf" : "");
+  p.innerHTML = '<div class="qtop"><span>'+(qz.retrying?'🔁 Retry · ':'')+'Question '+(qz.pos+1)+' of '+qz.queue.length+'</span><span>✅ '+qz.firstTry.size+' / '+qz.total+'</span></div>'+
+    '<div class="bar" style="max-width:none;margin-bottom:10px"><i style="width:'+(qz.firstTry.size/qz.total*100)+'%"></i></div>'+
+    '<div class="qtext">'+esc(Q.q)+'</div><div class="choices">'+choices.map((c,i)=>'<button class="choice" data-i="'+i+'"><span class="k">'+(Q.tf?(i?'✗':'✓'):"ABCD"[i])+'</span><span>'+esc(c)+'</span></button>').join("")+'</div>'+
+    '<div class="feedback" id="qFb"></div><div class="row center" id="qNext" style="margin-top:12px"></div>';
+  $$(".choice", p).forEach(b=>b.onclick=()=>answerQuiz(+b.dataset.i));
+}
+function answerQuiz(i){
+  if(qz.answered) return; qz.answered = true;
+  const Q = QUIZ[qz.qi]; const ok = i===qz.ans; const btns = $$(".choice");
+  btns.forEach(b=>b.disabled=true); btns[qz.ans].classList.add("right"); if(!ok) btns[i].classList.add("wrong");
+  if(ok){ snd.good(); if(!qz.retrying) qz.firstTry.add(qz.qi); }
+  else { snd.bad(); qz.missedNow.add(qz.qi); }
+  if(ok && qz.retrying) qz.firstTry.size; // retry answers do not change first-try score
+  const fb = $("#qFb"); fb.className = "feedback show " + (ok?"good":"bad");
+  fb.innerHTML = (ok ? "🎉 <b>Correct!</b> " : "💡 <b>Good try!</b> ") + esc(Q.why) + (!ok ? " This question will come back later." : "");
+  $("#qNext").innerHTML = '<button class="btn" id="qNextBtn">Next ➜</button>';
+  $("#qNextBtn").onclick=()=>{ snd.tap(); qz.pos++; showQuestion(); };
+}
+function finishQuiz(){
+  const score = qz.firstTry.size; S.quiz.done = true; S.quiz.best = Math.max(S.quiz.best, score);
+  S.quiz.mastered = Array.from(new Set(S.quiz.mastered.concat(Array.from(qz.firstTry))));
+  S.quiz.weak = QUIZ.map((_,i)=>i).filter(i=>!S.quiz.mastered.includes(i)); save();
+  $("#quizPanel").className="panel center";
+  $("#quizPanel").innerHTML = '<div style="font-size:60px">'+(score===QUIZ.length?"🏆":"🧭")+'</div><h3>Quiz complete!</h3><p class="lead">First-try score: <b>'+score+'</b> of <b>'+QUIZ.length+'</b>. Best: <b>'+S.quiz.best+'</b>.</p><div style="font-size:30px">'+starsHTML(modeStars().quiz)+'</div><p class="lead" style="margin-top:8px">You answered every question correctly in the end. Great work!</p><div class="row center"><button class="btn" id="again">Play again</button><button class="btn blue" data-go="chain">Next: Food Chain</button></div>';
+  snd.win(); confetti(); checkBadges();
+  $("#again").onclick=()=>{ snd.tap(); quiz(); };
+  $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+}
+
+/* ===================== 5. Ordering games ===================== */
+function orderGame(cfg){
+  // cfg: title, sub, steps [{t, art?, d?}], done(), key
+  const st = {pool: shuffle(cfg.steps.map((_,i)=>i)), slots: [], checked:false};
+  // avoid an already-correct shuffle
+  if(st.pool.every((v,i)=>v===i) && st.pool.length>1) st.pool.reverse();
+  main.innerHTML = head(cfg.title, cfg.sub) + '<div class="panel"><p class="lead">'+cfg.lead+'</p><div class="slots" id="slots"></div><h3 style="font-size:16px;margin:6px 0">Tap a card to put it in the next empty spot:</h3><div class="pool" id="pool"></div><div class="feedback" id="oFb"></div><div class="row center" style="margin-top:12px"><button class="btn" id="checkBtn" disabled>Check ✔</button><button class="btn ghost" id="clearBtn">↺ Clear</button></div></div><div id="oDone"></div>';
+  const render = ()=>{
+    $("#slots").innerHTML = cfg.steps.map((_,i)=>{ const v = st.slots[i]; const cls = v===undefined ? "" : "filled" + (st.checked ? (v===i ? " ok" : " no") : "");
+      return '<div class="slot '+cls+'"><span class="num">'+(i+1)+'</span>'+(v===undefined ? '<span class="txt" style="color:#7a9bb3">…</span>' : (cfg.steps[v].art?'<span style="width:40px;height:40px;flex:none;display:inline-block">'+art(cfg.steps[v].art).replace('<svg ','<svg style="width:40px;height:40px" ')+'</span>':'')+'<span class="txt">'+esc(cfg.steps[v].t)+'</span>'+(st.checked?'<span>'+(v===i?'✅':'❌')+'</span>':'<button class="rm" data-r="'+i+'" aria-label="Remove">↩</button>'))+'</div>'; }).join("");
+    $("#pool").innerHTML = st.pool.map(v=>'<button class="pitem" data-p="'+v+'">'+(cfg.steps[v].art?art(cfg.steps[v].art):'')+'<span>'+esc(cfg.steps[v].t)+(cfg.steps[v].d?'<br><small style="font-weight:400;color:#5b4a10">'+esc(cfg.steps[v].d)+'</small>':'')+'</span></button>').join("") || '<div style="color:#3b5b73">All cards are placed. Press Check!</div>';
+    $("#checkBtn").disabled = st.slots.length !== cfg.steps.length || st.checked;
+    $$("#pool .pitem").forEach(b=>b.onclick=()=>{ if(st.checked) return; snd.tap(); const v=+b.dataset.p; st.pool = st.pool.filter(x=>x!==v); st.slots.push(v); render(); });
+    $$("#slots .rm").forEach(b=>b.onclick=()=>{ snd.tap(); const i=+b.dataset.r; const v=st.slots[i]; st.slots.splice(i,1); st.pool.push(v); render(); });
+  };
+  render();
+  $("#clearBtn").onclick=()=>{ snd.tap(); st.pool = st.pool.concat(st.slots); st.slots=[]; st.checked=false; $("#oFb").className="feedback"; render(); };
+  $("#checkBtn").onclick=()=>{
+    st.checked = true; const ok = st.slots.every((v,i)=>v===i); render();
+    const fb = $("#oFb");
+    if(ok){ snd.win(); confetti(); fb.className="feedback show good"; fb.innerHTML = "✅ <b>Perfect order!</b> " + cfg.success;
+      cfg.win(); save(); checkBadges();
+      $("#oDone").innerHTML = '<div class="row center" style="margin-bottom:14px"><button class="btn blue" data-go="'+cfg.next+'">'+cfg.nextLabel+'</button><button class="btn ghost" id="againO">Play again</button></div>';
+      $$("#oDone [data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); }); $("#againO").onclick=()=>{ snd.tap(); orderGame(cfg); };
+    } else { snd.bad(); fb.className="feedback show bad"; fb.innerHTML = "🤔 <b>Almost!</b> The ❌ spots are not right yet. Look at the ✅ spots, and fix the others. " + cfg.hint;
+      setTimeout(()=>{ st.checked=false; render(); }, 1800); }
+  };
+}
+function chain(){ orderGame({title:"🔗 Food Chain Builder", sub:"Who eats whom in the ocean?", lead:"Start with the base of the ocean food chain. Put the eaters in order after it.", steps:CHAIN,
+  success:"Phytoplankton are at the base. Zooplankton feed on phytoplankton. Tiny invertebrates feed on zooplankton, and larger animals eat the tiny invertebrates.",
+  hint:"Hint: phytoplankton are at the base of ocean food chains.", win:()=>{ S.chain.done = true; }, next:"dinner", nextLabel:"Next: Starfish Dinner"}); }
+function dinner(){ orderGame({title:"🍽️ Starfish Dinner", sub:"How a long-rayed sea star eats a bivalve", lead:"Put the steps in order, from first to last.", steps:DINNER.map(t=>({t})),
+  success:"A long-rayed starfish grasps the bivalve, pulls until its muscles tire, and pushes its stomach inside when the shells open. (Sea stars with short rays swallow their prey whole and spit out the shells afterwards.)",
+  hint:"Hint: first the starfish grasps the bivalve with its tube feet.", win:()=>{ S.dinner.done = true; }, next:"wordparts", nextLabel:"Next: Word Parts"}); }
+
+/* ===================== 6. Word Parts ===================== */
+let wp = null;
+function wordparts(){
+  wp = {i:0, score:0, missed:false};
+  main.innerHTML = head("🔤 Word Detective", "Use word parts to find meanings.") + '<div class="panel" id="wpPanel"></div>';
+  showWP();
+}
+function showWP(){
+  const p = $("#wpPanel");
+  if(wp.i >= WORDPARTS.length){
+    S.wordparts.done = true; S.wordparts.score = Math.max(S.wordparts.score, wp.score); save();
+    p.innerHTML = '<div class="center"><div style="font-size:60px">🔤</div><h3>Word Detective challenge complete!</h3><p class="lead">First-try score: <b>'+wp.score+'</b> of <b>'+WORDPARTS.length+'</b>.</p><div style="font-size:30px">'+starsHTML(modeStars().wordparts)+'</div><div class="row center" style="margin-top:12px"><button class="btn" id="again">Play again</button><button class="btn blue" data-go="badges">See my badges</button></div></div>';
+    snd.win(); confetti(); checkBadges();
+    $("#again").onclick=()=>{ snd.tap(); wordparts(); }; $$("[data-go]",p).forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+    return;
+  }
+  const W = WORDPARTS[wp.i]; wp.missed=false; wp.answered=false;
+  const idx = shuffle(W.c.map((_,i)=>i)); wp.choices = idx.map(i=>W.c[i]); wp.ans = idx.indexOf(W.a);
+  p.innerHTML = '<div class="qtop"><span>Challenge '+(wp.i+1)+' of '+WORDPARTS.length+'</span><span>✅ '+wp.score+'</span></div>'+
+    (W.kind==="parts" ? '<div class="wp">'+W.parts.map((pt,k)=>'<div class="part'+(k?' b2':'')+'">'+esc(pt[0])+'<div class="pmean" style="font-size:14px;font-weight:600">?</div></div>'+(k<W.parts.length-1?'<span class="plus">+</span>':'')).join("")+(W.parts.length>1?'<span class="plus">=</span><div class="part" style="background:#fff6d6;border-color:#f2cf6a">'+esc(W.word)+'</div>':'')+'</div>' : '<div class="center" style="font-size:46px">🔍</div>')+
+    '<div class="qtext center">'+esc(W.q)+'</div><div class="choices">'+wp.choices.map((c,i)=>'<button class="choice" data-i="'+i+'"><span class="k">'+"ABCD"[i]+'</span><span>'+esc(c)+'</span></button>').join("")+'</div><div class="feedback" id="wpFb"></div><div class="row center" id="wpNext" style="margin-top:12px"></div>';
+  $$(".choice", p).forEach(b=>b.onclick=()=>{
+    if(wp.answered) return; const i=+b.dataset.i; const ok = i===wp.ans; const btns=$$(".choice",p);
+    if(ok){ wp.answered=true; btns.forEach(x=>x.disabled=true); btns[wp.ans].classList.add("right"); if(!wp.missed) wp.score++; snd.good();
+      $("#wpFb").className="feedback show good"; $$(".pmean", p).forEach((e,k)=>{ if(W.parts) e.textContent = W.parts[k][1]; }); $("#wpFb").innerHTML="🎉 <b>Correct!</b> "+esc(W.why);
+      $("#wpNext").innerHTML='<button class="btn" id="wpNextBtn">Next ➜</button>'; $("#wpNextBtn").onclick=()=>{ snd.tap(); wp.i++; showWP(); };
+    } else { wp.missed=true; snd.bad(); b.classList.add("wrong"); b.disabled=true; $("#wpFb").className="feedback show bad"; $("#wpFb").innerHTML="🤔 <b>Try again!</b> Look at the word parts."; }
+  });
+}
+
+/* ===================== Badges & certificate ===================== */
+function badges(){
+  const all = BADGES[7].got();
+  main.innerHTML = head("🏅 Badges & Certificate", BADGES.filter(b=>b.got()).length + " of 8 badges earned") +
+    '<div class="badges">'+BADGES.map(b=>'<div class="badge'+(b.got()?' got':'')+'"><div class="medal">'+b.medal+'</div><b>'+esc(b.name)+'</b><small>'+(b.got()?"Earned!":esc(b.how))+'</small></div>').join("")+'</div>'+
+    '<div class="panel center" style="margin-top:14px">'+(all ? '<h3>🏆 You are an Ocean Explorer!</h3><p class="lead">You finished every activity.</p><button class="btn" data-go="cert">See my certificate</button>' : '<h3>Keep exploring!</h3><p class="lead">Earn every badge to unlock your Ocean Explorer certificate.</p><button class="btn ghost" data-go="cert">Preview certificate</button>')+'</div>';
+  $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+}
+function cert(){
+  const all = BADGES[7].got();
+  const date = new Date().toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"});
+  main.innerHTML = head("🏆 Certificate") +
+    (!all ? '<div class="panel">🔒 <b>Preview.</b> Earn all badges to make it official. You have '+BADGES.filter(b=>b.got()).length+' of 8.</div>' : '') +
+    '<div class="panel noprint"><label for="nameIn"><b>Type your name (optional):</b></label><div class="row" style="margin-top:8px"><input type="text" id="nameIn" maxlength="30" placeholder="Your name" value="'+esc(S.name)+'"><button class="btn small" id="saveName">Save</button></div></div>'+
+    '<div class="cert" id="certBox"><div style="font-size:44px">🌊🐠⭐</div><div class="sub">Certificate of Achievement</div><h2>Ocean Explorer</h2><p>This certificate is proudly presented to</p><div class="name" id="certName">'+esc(S.name || "Ocean Explorer")+'</div>'+
+    '<p>for exploring <b>Echinoderms, Poriferans, Annelids, and Protozoa</b><br>(Section 7.3) and discovering how every creature glorifies its Maker.</p>'+
+    '<div class="heroart" style="display:flex;justify-content:center;gap:4px">'+["seastar","sponge","ctree","amoeba"].map(a=>'<span style="width:60px;height:60px;display:inline-block">'+art(a)+'</span>').join("")+'</div>'+
+    '<p>⭐ '+totalStars()+' of 21 stars &nbsp;·&nbsp; 🏅 '+BADGES.filter(b=>b.got()).length+' of 8 badges<br>'+esc(date)+'</p></div>'+
+    '<div class="row center noprint" style="margin-top:14px"><button class="btn blue" id="printBtn">🖨️ Print / Save</button><button class="btn ghost" data-go="home">🏠 Home</button></div>';
+  if(all){ confetti(); snd.win(); }
+  $("#saveName").onclick=()=>{ S.name = $("#nameIn").value.trim().slice(0,30); save(); $("#certName").textContent = S.name || "Ocean Explorer"; snd.good(); };
+  $("#nameIn").oninput = ()=>{ $("#certName").textContent = $("#nameIn").value.trim() || "Ocean Explorer"; };
+  $("#printBtn").onclick=()=>{ snd.tap(); try{ window.print(); }catch(e){} };
+  $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
+}
+
+updateTop();
+go("home");
+window.__sci73 = { get S(){return S;}, QUIZ, SORT, TERMS, REEF, DINNER, CHAIN, WORDPARTS, go };
+</script>
+</body>
+</html>
