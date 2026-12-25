@@ -128,21 +128,37 @@ h1,h2,h3{margin:0}
 .feedback.show{display:block;animation:pop .2s ease-out}
 .feedback.good{background:#d9f7e3;border:2px solid #3fbf7f}
 .feedback.bad{background:#ffe3dc;border:2px solid #ff7a59}
-/* Memory */
-.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media (min-width:700px){.memgrid{grid-template-columns:repeat(4,1fr);gap:12px}}
-.mcard{position:relative;aspect-ratio:3/4;perspective:800px;border-radius:16px;background:none}
-@media (min-width:700px){.mcard{aspect-ratio:4/3}}
-.mcard .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
-.mcard.flip .in{transform:rotateY(180deg)}
-.mcard .f,.mcard .b{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;box-shadow:0 4px 0 rgba(0,40,80,.25)}
-.mcard .f{background:repeating-linear-gradient(45deg,#1e88c9 0 12px,#2a9ad8 12px 24px);color:#fff;font-size:34px}
-.mcard .b{transform:rotateY(180deg);background:#fff;font-weight:800;font-size:15px;line-height:1.2;border:3px solid #cfe6f5}
-.mcard.term .b{font-size:17px;color:#0b4f7a;background:#fff8df;border-color:#f2cf6a}
-.mcard.matched .b{background:#d9f7e3;border-color:#3fbf7f}
-.mcard.matched{animation:matchpop .4s}
-@keyframes matchpop{50%{transform:scale(1.08)}}
-@media (max-width:380px){.mcard .b{font-size:13px}.mcard.term .b{font-size:15px}}
+/* Vocab Fishing */
+.pond{position:relative;height:440px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,#7fdcff 0%,#2aa3dc 45%,#0b6aa8 100%);touch-action:manipulation}
+@media (min-width:700px){.pond{height:470px}}
+.pond .sandbed{position:absolute;left:0;right:0;bottom:0;height:34px;background:#e3cd93;border-radius:50% 50% 0 0 / 18px 18px 0 0}
+.pond .weed{position:absolute;bottom:20px;width:34px;height:90px;pointer-events:none}
+.pond .pb{position:absolute;bottom:-20px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.2);animation:prise linear infinite;pointer-events:none}
+@keyframes prise{to{transform:translateY(-520px)}}
+.pond .hookline{position:absolute;top:0;width:3px;height:0;background:#f4f4f4;z-index:6;pointer-events:none;transition:height .35s ease-in}
+.pond .hookline::after{content:"";position:absolute;left:-7px;bottom:-12px;width:12px;height:14px;border:3px solid #ddd;border-top:none;border-radius:0 0 10px 10px}
+.cluebox{background:linear-gradient(135deg,#fff7d6,#ffe7a1);border-radius:22px;padding:12px 14px;box-shadow:var(--shadow);text-align:center;margin-bottom:10px}
+.cluebox .kind{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a6a10}
+.cluebox .clue{font-size:22px;font-weight:800;line-height:1.25;color:#0b4f7a;margin-top:2px}
+.cluebox.rev .clue{font-size:28px}
+.fishstat{display:flex;justify-content:space-between;gap:6px;font-weight:800;font-size:15px;margin-bottom:8px;flex-wrap:wrap}
+.fishstat span{background:#fff;border-radius:12px;padding:5px 10px;box-shadow:0 3px 0 rgba(0,40,80,.18)}
+.vfish{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;padding:4px 12px 4px 4px;min-height:58px;border-radius:40px;background:rgba(255,255,255,.94);box-shadow:0 4px 0 rgba(0,40,80,.28);will-change:transform;z-index:3;cursor:pointer}
+.vfish .fsvg{width:54px;height:42px;flex:none;display:block}
+.vfish .fsvg svg{width:100%;height:100%;display:block}
+.vfish.rtl .fsvg{transform:scaleX(-1)}
+.vfish .flabel{font-weight:800;font-size:17px;line-height:1.15;color:#11304a;text-align:center;max-width:150px}
+.vfish.cluefish .flabel{font-size:14px;max-width:124px}
+.vfish:active{filter:brightness(.95)}
+.vfish.caught{z-index:8;transition:transform .6s ease-in, opacity .6s ease-in .1s;pointer-events:none}
+.vfish.wrong{animation:fishshake .45s;background:#ffe3dc}
+@keyframes fishshake{0%,100%{margin-left:0}25%{margin-left:-8px}75%{margin-left:8px}}
+.vfish.flee{pointer-events:none;opacity:.0;transition:opacity .7s}
+.splash{position:absolute;z-index:9;pointer-events:none;font-size:30px;animation:splash .8s ease-out forwards}
+@keyframes splash{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-120%) scale(1.5);opacity:0}}
+.floatpts{position:absolute;z-index:9;pointer-events:none;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 #0b4f7a;animation:floatup 1s ease-out forwards}
+@keyframes floatup{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-60px);opacity:0}}
+.fishfb{margin-top:10px;min-height:52px}
 /* Quiz */
 .qtop{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px;gap:8px}
 .qtext{font-size:21px;font-weight:800;line-height:1.3;margin:6px 0 14px}
@@ -219,10 +235,14 @@ input[type=text]{font:inherit;font-size:18px;padding:10px 12px;border-radius:14p
 "use strict";
 /* ===================== Storage ===================== */
 const KEY = "sci73Kids_v1";
-const fresh = () => ({stars:0, muted:false, name:"", explored:[], sort:{done:false,best:0}, memory:{done:false,bestMoves:0}, quiz:{done:false,best:0,mastered:[],weak:[]}, chain:{done:false}, dinner:{done:false}, wordparts:{done:false,score:0}});
+const fresh = () => ({stars:0, muted:false, name:"", explored:[], sort:{done:false,best:0}, fishing:{done:false,best:0,bestScore:0}, quiz:{done:false,best:0,mastered:[],weak:[]}, chain:{done:false}, dinner:{done:false}, wordparts:{done:false,score:0}});
 let S = fresh();
 function load(){ try{ const r = localStorage.getItem(KEY); if(r){ const o = JSON.parse(r); S = Object.assign(fresh(), o);
-  for (const k of ["sort","memory","quiz","chain","dinner","wordparts"]) S[k] = Object.assign(fresh()[k], o[k]||{}); } }catch(e){} }
+  for (const k of ["sort","fishing","quiz","chain","dinner","wordparts"]) S[k] = Object.assign(fresh()[k], o[k]||{});
+    // Old saves may hold progress from the retired matching game. Keep its completion, then drop the old key.
+    if(o.memory && o.memory.done && !S.fishing.done){ S.fishing.done = true; S.fishing.best = Math.max(S.fishing.best||0, 9); }
+    delete S.memory;
+  } }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 load();
 
@@ -235,7 +255,6 @@ function tone(freq, dur, type, vol, delay){ if(S.muted) return; const ac = audio
   o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+0.05); }
 const snd = {
   tap(){ tone(520,.08,"triangle",.08); },
-  flip(){ tone(700,.07,"sine",.08); },
   good(){ tone(660,.12,"sine"); tone(880,.16,"sine",.18,.1); },
   bad(){ tone(300,.18,"triangle",.12); tone(240,.22,"triangle",.12,.12); },
   win(){ [523,659,784,1047].forEach((f,i)=>tone(f,.22,"sine",.18,i*.12)); },
@@ -408,7 +427,7 @@ const WORDPARTS = [
 const BADGES = [
   {id:"reef", medal:"🪸", name:"Reef Explorer", how:"Read all 12 reef fact cards", got:()=>S.explored.length>=REEF.length},
   {id:"sort", medal:"🧺", name:"Group Sorter", how:"Finish Which Group?", got:()=>S.sort.done},
-  {id:"memory", medal:"🧠", name:"Word Matcher", how:"Match all 12 terms", got:()=>S.memory.done},
+  {id:"fishing", medal:"🎣", name:"Vocab Fisher", how:"Catch all 12 terms in Vocab Fishing", got:()=>S.fishing.done},
   {id:"quiz", medal:"🧭", name:"Quiz Captain", how:"Finish the Quiz Adventure", got:()=>S.quiz.done},
   {id:"chain", medal:"🔗", name:"Food Chain Builder", how:"Build the ocean food chain", got:()=>S.chain.done},
   {id:"dinner", medal:"🍽️", name:"Starfish Chef", how:"Put the starfish dinner in order", got:()=>S.dinner.done},
@@ -419,7 +438,7 @@ function modeStars(){
   return {
     reef: S.explored.length>=REEF.length ? 3 : S.explored.length>=6 ? 2 : S.explored.length>=1 ? 1 : 0,
     sort: S.sort.best>=SORT.length ? 3 : S.sort.best>=Math.ceil(SORT.length*.75) ? 2 : S.sort.best>0 ? 1 : 0,
-    memory: S.memory.done ? (S.memory.bestMoves<=18 ? 3 : S.memory.bestMoves<=26 ? 2 : 1) : 0,
+    fishing: S.fishing.done ? (S.fishing.best>=12 ? 3 : S.fishing.best>=9 ? 2 : 1) : 0,
     quiz: S.quiz.best>=QUIZ.length ? 3 : S.quiz.best>=Math.ceil(QUIZ.length*.75) ? 2 : S.quiz.best>0 ? 1 : 0,
     chain: S.chain.done ? 3 : 0,
     dinner: S.dinner.done ? 3 : 0,
@@ -435,7 +454,7 @@ snapshotBadges();
 /* ===================== Router ===================== */
 let current = "home";
 function go(screen){ current = screen; window.scrollTo(0,0); $("#modalRoot").innerHTML="";
-  ({home, reef, sort, memory, quiz, chain, dinner, wordparts, badges, cert, terms}[screen] || home)(); updateTop(); }
+  stopFish(); ({home, reef, sort, fishing, quiz, chain, dinner, wordparts, badges, cert, terms}[screen] || home)(); updateTop(); }
 $("#homeBtn").onclick = ()=>{ snd.tap(); go("home"); };
 $("#muteBtn").onclick = ()=>{ S.muted = !S.muted; save(); updateTop(); if(!S.muted) snd.tap(); };
 
@@ -447,7 +466,7 @@ function home(){
   const tiles = [
     ["reef","t1","seastar","Explore the Reef","Tap the creatures to learn their secrets."],
     ["sort","t2","sponge","Which Group?","Sort creatures and clues into the 4 groups."],
-    ["memory","t3","amoeba","Word Match","Flip cards to match the 12 vocabulary words."],
+    ["fishing","t3","amoeba","Vocab Fishing","Catch the fish that carries the right word."],
     ["quiz","t4","urchin","Quiz Adventure","Answer questions and become a quiz captain."],
     ["chain","t5","phyto","Food Chain Builder","Put the ocean food chain in order."],
     ["dinner","t6","clam","Starfish Dinner","How does a starfish eat a clam? Put the steps in order."],
@@ -468,7 +487,7 @@ function home(){
 
 /* ===================== Terms list ===================== */
 function terms(){
-  main.innerHTML = head("📖 Terms List", "Section 7.3 vocabulary") + '<div class="panel"><dl class="terms">'+TERMS.map(t=>'<dt>'+esc(t.t)+(t.say?' <span style="font-weight:400;color:#3b5b73">['+esc(t.say)+']</span>':'')+'</dt><dd>'+esc(t.d)+'</dd>').join("")+'</dl></div><div class="row center"><button class="btn" data-go="memory">Play Word Match</button></div>';
+  main.innerHTML = head("📖 Terms List", "Section 7.3 vocabulary") + '<div class="panel"><dl class="terms">'+TERMS.map(t=>'<dt>'+esc(t.t)+(t.say?' <span style="font-weight:400;color:#3b5b73">['+esc(t.say)+']</span>':'')+'</dt><dd>'+esc(t.d)+'</dd>').join("")+'</dl></div><div class="row center"><button class="btn" data-go="fishing">Play Vocab Fishing</button></div>';
   $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
 }
 
@@ -541,7 +560,7 @@ function answerSort(g){
 function finishSort(){
   const st = sortState; S.sort.done = true; S.sort.best = Math.max(S.sort.best, st.firstTry); save();
   const pct = st.firstTry / SORT.length;
-  main.innerHTML = head("🧺 Which Group?") + '<div class="panel center"><div style="font-size:60px">'+(pct>=.9?"🏆":"🌟")+'</div><h3>Sorting complete!</h3><p class="lead">You sorted <b>'+st.firstTry+'</b> of <b>'+SORT.length+'</b> cards on the first try.</p><div style="font-size:30px">'+starsHTML(modeStars().sort)+'</div><div class="row center" style="margin-top:12px"><button class="btn" id="again">Play again</button><button class="btn blue" data-go="memory">Next: Word Match</button></div></div>';
+  main.innerHTML = head("🧺 Which Group?") + '<div class="panel center"><div style="font-size:60px">'+(pct>=.9?"🏆":"🌟")+'</div><h3>Sorting complete!</h3><p class="lead">You sorted <b>'+st.firstTry+'</b> of <b>'+SORT.length+'</b> cards on the first try.</p><div style="font-size:30px">'+starsHTML(modeStars().sort)+'</div><div class="row center" style="margin-top:12px"><button class="btn" id="again">Play again</button><button class="btn blue" data-go="fishing">Next: Vocab Fishing</button></div></div>';
   snd.win(); confetti(); checkBadges();
   $("#again").onclick=()=>{ snd.tap(); sort(); };
   $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
@@ -559,41 +578,140 @@ function enableDrag(card){
   card.addEventListener("pointerup", end); card.addEventListener("pointercancel", ()=>{ dragging=false; card.classList.remove("dragging"); card.style.transform=""; $$(".bucket").forEach(b=>b.classList.remove("over")); });
 }
 
-/* ===================== 3. Word Match (memory) ===================== */
-let mem = null;
-function memory(){
-  const cards = [];
-  TERMS.forEach((t,i)=>{ cards.push({p:i, kind:"term", text:t.t}); cards.push({p:i, kind:"def", text:t.d}); });
-  mem = {cards: shuffle(cards), open:[], matched:new Set(), moves:0, lock:false};
-  main.innerHTML = head("🧠 Word Match", "Find each word and its meaning.") +
-    '<div class="panel" style="padding:12px"><div class="qtop"><span id="memMoves">Moves: 0</span><span id="memPairs">Pairs: 0 / 12</span><button class="btn ghost small" id="memRestart">↺ New game</button></div>'+
-    '<div class="memgrid">'+mem.cards.map((c,i)=>'<button class="mcard '+c.kind+'" data-i="'+i+'" aria-label="Card '+(i+1)+'"><div class="in"><div class="f">🐚</div><div class="b">'+esc(c.text)+'</div></div></button>').join("")+'</div></div>';
-  $$(".mcard").forEach(b=>b.onclick=()=>flipCard(+b.dataset.i));
-  $("#memRestart").onclick=()=>{ snd.tap(); memory(); };
+/* ===================== 3. Vocab Fishing ===================== */
+// Short clues for reverse rounds (term shown, fish carry clues), kept short so they fit on a phone.
+const SHORT_CLUES = [
+  "Spiny-skinned, radial symmetry",
+  "Arm of an echinoderm",
+  "Eats meat and plants",
+  "Sea sponge with pores",
+  "Segmented worm",
+  "Bristles that help an annelid move",
+  "Unicellular, kingdom Protista",
+  "Plant-like floating algae",
+  "Animal-like floating organisms",
+  "Has one or more flagella",
+  "Changes shape",
+  '"False feet" of an amoeba'
+];
+const FISH_COLORS = [["#ff9f43","#e07b1a"],["#ff6b8b","#d9436a"],["#ffd93d","#d9ad12"],["#a78bfa","#7c5ce0"],["#5ee0c0","#2bb193"],["#7cc4ff","#3d8fd6"]];
+function fishSVG(i){ const c = FISH_COLORS[i % FISH_COLORS.length];
+  return '<svg viewBox="0 0 80 60"><path d="M6 30 L24 14 L24 46 Z" fill="'+c[1]+'"/><ellipse cx="44" cy="30" rx="28" ry="19" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="3"/><path d="M36 13 Q44 2 52 13" fill="'+c[1]+'"/><circle cx="58" cy="26" r="4" fill="#fff"/><circle cx="59" cy="26" r="2.2" fill="#1b2a3a"/><path d="M56 36 Q61 40 66 36" stroke="#1b2a3a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="52" cy="34" r="2.5" fill="#ff9aa8" opacity=".8"/></svg>'; }
+let fish = null, fishRAF = 0, fishLast = 0;
+function stopFish(){ if(fishRAF) cancelAnimationFrame(fishRAF); fishRAF = 0; if(fish) fish.active = false; }
+function fishing(){
+  stopFish();
+  const order = shuffle(TERMS.map((_,i)=>i));
+  const rev = new Set(shuffle(TERMS.map((_,i)=>i)).slice(0,4)); // 4 reverse rounds
+  fish = {queue: order.map(i=>({t:i, rev:rev.has(i), retry:false})), caught:new Set(), firstTry:0, score:0, streak:0, bestStreak:0, wrongs:0, fishes:[], active:true, busy:false, pondW:0};
+  main.innerHTML = head("🎣 Vocab Fishing", "Catch the fish with the right answer. No timer!") +
+    '<div class="cluebox" id="clueBox"><div class="kind" id="clueKind"></div><div class="clue" id="clueText"></div></div>'+
+    '<div class="fishstat"><span id="fCaught">🎣 0 / 12</span><span id="fScore">⭐ 0</span><span id="fStreak">🔥 0</span><button class="btn ghost small" id="fRestart" style="min-height:34px;padding:4px 10px;font-size:14px">↺ New round</button></div>'+
+    '<div class="pond" id="pond"><div class="sandbed"></div>'+
+      '<svg class="weed" style="left:6%" viewBox="0 0 40 120"><path d="M20 120 Q5 80 18 50 Q10 30 22 5" stroke="#2e9e5b" stroke-width="8" fill="none" stroke-linecap="round"/></svg>'+
+      '<svg class="weed" style="right:6%" viewBox="0 0 40 120"><path d="M20 120 Q30 80 18 55 Q28 30 20 8" stroke="#e06a8a" stroke-width="8" fill="none" stroke-linecap="round"/></svg>'+
+      [0,1,2,3,4,5].map(i=>'<div class="pb" style="left:'+(8+i*16)+'%;width:'+(8+i*2)+'px;height:'+(8+i*2)+'px;animation-duration:'+(6+i)+'s;animation-delay:-'+(i*1.3)+'s"></div>').join("")+
+      '<div class="hookline" id="hookline"></div></div>'+
+    '<div class="feedback fishfb" id="fishFb"></div>';
+  $("#fRestart").onclick = ()=>{ snd.tap(); fishing(); };
+  nextClue();
+  fishLast = performance.now();
+  fishRAF = requestAnimationFrame(fishLoop);
 }
-function flipCard(i){
-  if(mem.lock) return; const el = $$(".mcard")[i]; const c = mem.cards[i];
-  if(mem.matched.has(c.p) || mem.open.includes(i)) return;
-  snd.flip(); el.classList.add("flip"); mem.open.push(i);
-  if(mem.open.length===2){
-    mem.moves++; $("#memMoves").textContent = "Moves: " + mem.moves;
-    const [a,b] = mem.open; const ca = mem.cards[a], cb = mem.cards[b];
-    if(ca.p===cb.p && ca.kind!==cb.kind){
-      mem.matched.add(ca.p); mem.open=[]; snd.good();
-      setTimeout(()=>{ $$(".mcard")[a].classList.add("matched"); $$(".mcard")[b].classList.add("matched"); }, 250);
-      $("#memPairs").textContent = "Pairs: " + mem.matched.size + " / 12";
-      if(mem.matched.size===TERMS.length) setTimeout(finishMemory, 800);
-    } else {
-      mem.lock = true; snd.bad();
-      setTimeout(()=>{ $$(".mcard")[a].classList.remove("flip"); $$(".mcard")[b].classList.remove("flip"); mem.open=[]; mem.lock=false; }, 1100);
-    }
+function nextClue(){
+  const F = fish; if(!F) return;
+  const pond = $("#pond"); if(!pond) return;
+  $$(".vfish, .splash, .floatpts", pond).forEach(e=>e.remove());
+  $("#hookline").style.height = "0";
+  F.fishes = []; F.busy = false;
+  if(!F.queue.length) return finishFishing();
+  F.cur = F.queue[0];
+  const t = TERMS[F.cur.t];
+  const box = $("#clueBox"); box.classList.toggle("rev", F.cur.rev);
+  $("#clueKind").textContent = F.cur.rev ? "Which meaning goes with this word?" : "Which word has this meaning?";
+  $("#clueText").textContent = F.cur.rev ? t.t : t.d;
+  // 4 fish: the answer + 3 distractors
+  const others = shuffle(TERMS.map((_,i)=>i).filter(i=>i!==F.cur.t)).slice(0,3);
+  const ids = shuffle([F.cur.t].concat(others));
+  const W = pond.clientWidth, H = pond.clientHeight; F.pondW = W;
+  const laneH = (H - 40) / 4;
+  ids.forEach((id, lane)=>{
+    const b = document.createElement("button");
+    b.className = "vfish" + (F.cur.rev ? " cluefish" : "");
+    b.dataset.t = id;
+    b.innerHTML = '<span class="fsvg">'+fishSVG(id)+'</span><span class="flabel">'+esc(F.cur.rev ? SHORT_CLUES[id] : TERMS[id].t)+'</span>';
+    pond.appendChild(b);
+    const dir = lane % 2 ? -1 : 1;
+    if(dir<0) b.classList.add("rtl");
+    const fw = b.offsetWidth, fh = b.offsetHeight;
+    const y = 8 + lane*laneH + (laneH - fh)/2;
+    // spread starting positions so fish are on screen soon
+    const span = W + fw;
+    const x = dir>0 ? -fw + (lane/4)*span*0.6 : W - (lane/4)*span*0.6;
+    const f = {el:b, t:id, x, y, dir, w:fw, speed: 26 + lane*4, gone:false};
+    b.style.transform = "translate("+x+"px,"+y+"px)";
+    b.onclick = ()=>tapFish(f);
+    F.fishes.push(f);
+  });
+  updateFishStat();
+}
+function updateFishStat(){ const F=fish; if(!F || !$("#fCaught")) return; $("#fCaught").textContent = "🎣 " + F.caught.size + " / 12"; $("#fScore").textContent = "⭐ " + F.score; $("#fStreak").textContent = "🔥 " + F.streak; }
+function fishLoop(now){
+  const F = fish; if(!F || !F.active || current !== "fishing" || !$("#pond")){ fishRAF = 0; return; }
+  const dt = Math.min(0.05, (now - fishLast)/1000); fishLast = now;
+  const W = F.pondW;
+  F.fishes.forEach(f=>{
+    if(f.gone || f.caught) return;
+    const sp = f.speed * (f.flee ? 4 : 1);
+    f.x += f.dir * sp * dt;
+    if(f.dir>0 && f.x > W + 10) f.x = -f.w - 10;
+    if(f.dir<0 && f.x < -f.w - 10) f.x = W + 10;
+    f.el.style.transform = "translate("+f.x+"px,"+f.y+"px)";
+  });
+  fishRAF = requestAnimationFrame(fishLoop);
+}
+function splashAt(f, emoji){ const pond = $("#pond"); const s = document.createElement("div"); s.className="splash"; s.textContent = emoji; s.style.left = (f.x + f.w/2)+"px"; s.style.top = (f.y + 10)+"px"; pond.appendChild(s); setTimeout(()=>s.remove(), 900); }
+function tapFish(f){
+  const F = fish; if(!F || F.busy || f.gone || f.caught) return;
+  const pond = $("#pond"); const cur = F.cur; const T = TERMS[cur.t];
+  const fb = $("#fishFb");
+  if(f.t === cur.t){
+    F.busy = true; f.caught = true;
+    if(!cur.retry) F.firstTry++;
+    F.caught.add(cur.t); F.streak++; F.bestStreak = Math.max(F.bestStreak, F.streak);
+    const bonus = F.streak>=3 ? 5 : 0; const pts = 10 + bonus; F.score += pts;
+    snd.good(); if(bonus) tone(1319,.18,"triangle",.12,.2);
+    splashAt(f, "💦");
+    const p = document.createElement("div"); p.className="floatpts"; p.textContent = "+" + pts + (bonus ? " 🔥" : ""); p.style.left=(f.x+f.w/2)+"px"; p.style.top=(f.y-6)+"px"; pond.appendChild(p);
+    // hook: line drops to the fish, then fish is reeled up
+    const line = $("#hookline"); line.style.left = (f.x + f.w/2)+"px"; line.style.height = Math.max(0, f.y - 4)+"px";
+    const el = f.el; el.classList.add("caught");
+    setTimeout(()=>{ el.style.transform = "translate("+f.x+"px,-90px)"; el.style.opacity = "0"; }, 380);
+    fb.className = "feedback show good";
+    fb.innerHTML = "🎣 <b>Caught it!</b> <b>"+esc(T.t)+"</b>: "+esc(T.d) + (bonus ? " 🔥 Streak bonus +5!" : "");
+    F.queue.shift(); updateFishStat();
+    setTimeout(()=>{ if(fish===F && current==="fishing") nextClue(); }, 1700);
+  } else {
+    F.busy = true; F.wrongs++; F.streak = 0; snd.bad();
+    const W = TERMS[f.t];
+    f.el.classList.add("wrong");
+    fb.className = "feedback show bad";
+    fb.innerHTML = "🤔 That's <b>"+esc(W.t)+"</b> — it means: "+esc(W.d)+". The word <b>"+esc(T.t)+"</b> will swim by again later!";
+    // wrong fish swims off
+    setTimeout(()=>{ f.flee = true; f.el.classList.add("flee"); }, 450);
+    setTimeout(()=>{ f.gone = true; f.el.remove(); }, 1200);
+    // missed term goes to the back of the queue
+    F.queue.shift(); F.queue.push({t:cur.t, rev:cur.rev, retry:true});
+    updateFishStat();
+    setTimeout(()=>{ if(fish===F && current==="fishing") nextClue(); }, 2600);
   }
 }
-function finishMemory(){
-  S.memory.done = true; S.memory.bestMoves = S.memory.bestMoves ? Math.min(S.memory.bestMoves, mem.moves) : mem.moves; save();
-  main.innerHTML = head("🧠 Word Match") + '<div class="panel center"><div style="font-size:60px">🧠</div><h3>You matched all 12 words!</h3><p class="lead">You used <b>'+mem.moves+'</b> moves. Your best is <b>'+S.memory.bestMoves+'</b> moves.</p><div style="font-size:30px">'+starsHTML(modeStars().memory)+'</div><div class="row center" style="margin-top:12px"><button class="btn" id="again">Play again</button><button class="btn blue" data-go="quiz">Next: Quiz Adventure</button></div></div>';
+function finishFishing(){
+  const F = fish; stopFish();
+  S.fishing.done = true; S.fishing.best = Math.max(S.fishing.best||0, F.firstTry); S.fishing.bestScore = Math.max(S.fishing.bestScore||0, F.score); save();
+  main.innerHTML = head("🎣 Vocab Fishing") + '<div class="panel center"><div style="font-size:60px">'+(F.firstTry===12?"🏆":"🎣")+'</div><h3>You caught all 12 words!</h3><p class="lead">First-try catches: <b>'+F.firstTry+'</b> of <b>12</b>. Score: <b>'+F.score+'</b>. Best streak: <b>'+F.bestStreak+'</b>.</p><p class="lead">Best first-try score: <b>'+S.fishing.best+'</b> of 12.</p><div style="font-size:30px">'+starsHTML(modeStars().fishing)+'</div><div class="row center" style="margin-top:12px"><button class="btn" id="again">Fish again</button><button class="btn blue" data-go="quiz">Next: Quiz Adventure</button></div></div>';
   snd.win(); confetti(); checkBadges();
-  $("#again").onclick=()=>{ snd.tap(); memory(); };
+  $("#again").onclick=()=>{ snd.tap(); fishing(); };
   $$("[data-go]").forEach(b=>b.onclick=()=>{ snd.tap(); go(b.dataset.go); });
 }
 
